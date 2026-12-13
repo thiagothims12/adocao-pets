@@ -9,7 +9,7 @@
 - Divisão de tarefas entre **Thiago** e **Elisama** registrada em [DIVISAO-TRABALHO.md](./DIVISAO-TRABALHO.md).
 - Pesquisa dos 6 concorrentes e referência visual **MiauMundo** registradas em [PESQUISA.md](./PESQUISA.md).
 - Guias de Git/GitHub para a Elisama salvos em [Guia_Git_e_GitHub_SocialPet.pdf](./Guia_Git_e_GitHub_SocialPet.pdf) e [GUIA-ELISAMA.md](./GUIA-ELISAMA.md).
-- Repositório Git local `adocao-pets` inicializado na branch `main` pronto para conectar ao remoto no GitHub.
+- Repositório Git local `adocao-pets` inicializado na branch `main`, conectado ao remoto `https://github.com/thiagothims12/adocao-pets.git`.
 
 ## Próximos passos
 1. **Thiago:** verificar/criar conta no GitHub com `marquessoaresthiago@gmail.com`, criar o repositório público vazio `adocao-pets`, enviar o primeiro push daqui, convidar a Elisama e proteger a branch `main`.

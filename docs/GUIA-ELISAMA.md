@@ -14,7 +14,7 @@
    ```
 5. **Clonar o repositório:** abra o terminal na pasta onde deseja guardar o projeto e rode:
    ```powershell
-   git clone https://github.com/USUARIO-DO-THIAGO/adocao-pets.git
+   git clone https://github.com/thiagothims12/adocao-pets.git
    ```
    Em seguida, abra a pasta `adocao-pets` no **Antigravity**. Todas as regras (`GEMINI.md`, `.agents/rules/`) e documentos (`docs/`) já estarão carregados.
 

@@ -22,7 +22,7 @@ Mini rede social que conecta **abrigos** (o que têm e o que precisam) a **pesso
 ## Como rodar o projeto (após setup do Next.js)
 1. Clonar o repositório:
    ```bash
-   git clone <URL-DO-REPOSITORIO>
+   git clone https://github.com/thiagothims12/adocao-pets.git
    cd adocao-pets
    ```
 2. Instalar dependências:
