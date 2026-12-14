@@ -12,6 +12,6 @@
 | Ficha do Animal (`/animais/[id]`) | Thiago | Aprovado (`03-animal-ficha-*`) | Esqueleto (`#12`) | Rota navegável criada; conteúdo completo no `#20` |
 | Perfil da Pessoa (`/pessoas/[id]`) | Thiago | Aprovado (`04-pessoa-perfil-*`) | Esqueleto (`#12`) | Rota navegável criada; conteúdo completo no `#18` |
 | Meu Painel (`/painel`) | Elisama | Aprovado (`08-painel-*`) | Esqueleto (`#12`) | Rota navegável criada; conteúdo completo no `#19` |
-| Conexões (`/conexoes`) | Thiago & Elisama | Aprovado (`09-conexoes-*`) | Esqueleto (`#12`) | Rota navegável criada; envio `#21` e aceite `#22` |
+| Conexões (`/conexoes`) | Thiago & Elisama | Aprovado (`09-conexoes-*`) | Em revisão (`#21`) | Envio 18+, API com RLS e listagem prontos (`#21`); aceite (`#22`) em aberto |
 | Sugestões (em `/conexoes`) | Elisama | Aprovado (`09-conexoes-*`) | Esqueleto (`#12`) | Meta MVP: esqueleto no `#23` |
 | Sobre (`/sobre`) | Thiago | Base `01-inicio-*` / `DESIGN.md` | Esqueleto (`#12`) | Rota navegável criada; conteúdo completo no `#24` |
