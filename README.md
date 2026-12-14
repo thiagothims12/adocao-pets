@@ -4,6 +4,7 @@ Mini rede social que conecta **abrigos** (o que têm e o que precisam) a **pesso
 
 - **Dupla:** Thiago Marque Soares e Elisama
 - **Período do exercício:** 11/12/2026 a 18/12/2026
+- **Site publicado (Vercel Hobby):** https://adocao-pets-olive.vercel.app/
 
 ## Stack (100% gratuita)
 - **Frontend:** Next.js, TypeScript, Tailwind CSS, shadcn/ui
