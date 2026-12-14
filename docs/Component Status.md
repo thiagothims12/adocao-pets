@@ -4,7 +4,7 @@
 
 | Tela / Rota | Responsável | Mockup (`docs/mockups/`) | Status | Prévia / Observações |
 | --- | --- | --- | --- | --- |
-| Início (`/`) | Thiago | Aprovado (`01-inicio-*`) | Esqueleto (`#12`) | Rota navegável criada; conteúdo completo no `#24` |
+| Início (`/`) | Thiago | Aprovado (`01-inicio-*`) | Em revisão (`#24`) | Implementada com hero, 3 passos e destaque real do banco; falta prévia da Vercel e aprovação do PR |
 | Cadastro e Login (`/entrar`) | Elisama | Aprovado (`05-entrar-*`) | Esqueleto (`#12`) | Rota navegável criada; conteúdo completo no `#16` |
 | Lista de Abrigos (`/abrigos`) | Elisama | Aprovado (`06-abrigos-*`) | Esqueleto (`#12`) | Rota navegável criada; conteúdo completo no `#17` |
 | Perfil do Abrigo (`/abrigos/[id]`) | Elisama | Aprovado (`07-abrigo-perfil-*`) | Esqueleto (`#12`) | Rota navegável criada; conteúdo completo no `#17` |
@@ -14,4 +14,4 @@
 | Meu Painel (`/painel`) | Elisama | Aprovado (`08-painel-*`) | Esqueleto (`#12`) | Rota navegável criada; conteúdo completo no `#19` |
 | Conexões (`/conexoes`) | Thiago & Elisama | Aprovado (`09-conexoes-*`) | Esqueleto (`#12`) | Rota navegável criada; envio `#21` e aceite `#22` |
 | Sugestões (em `/conexoes`) | Elisama | Aprovado (`09-conexoes-*`) | Esqueleto (`#12`) | Meta MVP: esqueleto no `#23` |
-| Sobre (`/sobre`) | Thiago | Base `01-inicio-*` / `DESIGN.md` | Esqueleto (`#12`) | Rota navegável criada; conteúdo completo no `#24` |
+| Sobre (`/sobre`) | Thiago | Base `01-inicio-*` / `DESIGN.md` | Em revisão (`#24`) | Implementada com regras de adoção gratuita e alerta de golpes; falta prévia da Vercel e aprovação do PR |
