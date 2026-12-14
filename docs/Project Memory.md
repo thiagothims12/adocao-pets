@@ -1,18 +1,21 @@
 # Project Memory — Projeto SocialPet
 
-**Última atualização:** 2026-12-13
-**Status atual:** Repositório publicado em `https://github.com/thiagothims12/adocao-pets`. Documentação base (`DIFERENCIAL.md`, `Knowledge Base.md`, `SITEMAP.md`, `DESIGN.md`, `Component Status.md`, `Painel.md`) e workflows (`/session-start`, `/session-end`) preparados na branch `docs/1-diferencial-e-base-doc`. Nenhum código Next.js criado ainda.
+**Última atualização:** 2026-12-14
+**Status atual:** Colaboração ativa em dupla no GitHub (`thiagothims12` + `elisamalves21-bot`) com `main` protegida, Vercel Hobby publicada em `https://adocao-pets-olive.vercel.app/` (prévia por PR ativa), banco Supabase com schema + RLS + seed aplicados (`#14` e `#15`), plano de negócio e slides do pitch consolidados (`#26` e `/pitch` `#27`), e parte pública/conexões avançada.
 
 ## Onde paramos
-- Git configurado para **Thiago Marque Soares** e repositório `adocao-pets` enviado para `origin/main`.
-- Guias de setup para a **Elisama** prontos em [GUIA-ELISAMA.md](./GUIA-ELISAMA.md) e [Guia_Git_e_GitHub_SocialPet.pdf](./Guia_Git_e_GitHub_SocialPet.pdf).
-- Pesquisa dos 6 concorrentes e referência **MiauMundo** concluída em [PESQUISA.md](./PESQUISA.md).
-- **Diferencial aprovado (Opção 1):** conexão em mão dupla com privacidade (perfis estruturados para abrigo e pessoa; contato liberado só após aceite do abrigo), registrado em [DIFERENCIAL.md](./DIFERENCIAL.md).
-- Regras de negócio, sitemap, design system (`Tailwind + shadcn/ui + Lucide`, paleta `#FFFDF7` / `#FFF4E8` / `#FF6B4A` / `#15B8A6`, fontes `Fredoka` + `Plus Jakarta Sans`) e status inicial criados em `docs/`.
+- **Colaboração e infra concluídas e mescladas na `main`:**
+  - Elisama (`elisamalves21-bot`) adicionada como colaboradora, aprovando e integrando os PRs `#1`, `#2`, `#30` (mockups), `#31` (`#12` esqueleto Next.js), `#33` (`#13` Vercel), `#36` (`#18` `/pessoas/[id]`), `#38` (`#21` `/conexoes` envio 18+ e RLS), `#39` (`#26` `PLANO-DE-NEGOCIO.md`) e `#40` (`#27` `PITCH.md` e `/pitch`).
+  - Banco Supabase e seed de 5 abrigos + 20 animais criados pela Elisama e mesclados nos PRs `#32` (`#14`) e `#37` (`#15`).
+- **Pull Requests abertos aguardando revisão e merge:**
+  - **PR #42 (Elisama — `#16`):** tela `/entrar` (cadastro, login e tipo de conta) — Vercel `SUCCESS`.
+  - **PR #34 (Thiago — `#24`):** páginas `/` e `/sobre` — Vercel `SUCCESS`.
+  - **PR #35 (Thiago — `#20`):** catálogo `/animais` e ficha `/animais/[id]` — Vercel `SUCCESS`.
+  - **PR #41 (Thiago — `Ref #25`):** setup `@playwright/test`, `.github/workflows/playwright.yml` e testes base (desktop + mobile) — `Lint, Build e Playwright` e Vercel `SUCCESS`.
 
 ## Próximos passos
-1. **Thiago (no GitHub):** convidar a Elisama em *Collaborators*, ativar proteção da `main` (PR + 1 aprovação), criar o quadro Kanban em *Projects* e revisar/aprovar o Pull Request da branch `docs/1-diferencial-e-base-doc`.
-2. **Elisama:** aceitar convite, instalar Git, clonar `adocao-pets` e abrir no Antigravity.
-3. **Dupla (opcional de fim de semana):** registrar 2–3 conversas reais na seção 4 de `docs/PESQUISA.md`.
-4. **Segunda (14/12) — Design & Mockups:** gerar os mockups mobile e desktop no Stitch (4 telas cada, conforme divisão), salvar em `docs/mockups/` e criar os tickets no Kanban.
-5. **Terça (15/12) — Esqueleto:** inicializar projeto Next.js + Tailwind + shadcn/ui + rotas vazias + Vercel + Supabase + Playwright.
+1. **Thiago:** revisar/aprovar o **PR #42** (`#16` `/entrar`) da Elisama; configurar `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY` da Elisama no `.env.local`, na Vercel e nas variáveis do repositório para o GitHub Actions.
+2. **Elisama:** revisar/aprovar os PRs **#34** (`#24`), **#35** (`#20`) e **#41** (`#25` base), e avançar nas telas restantes do Lado B: **#17** (`/abrigos` e `/abrigos/[id]`), **#19** (`/painel`), **#22** (aceite/recusa em `/conexoes`) e **#23** (esqueleto de sugestões).
+3. **Dupla (conjunta):**
+   - Completar os cenários E2E autenticados dos Fluxos 1, 2, 3 e 4 na **Issue `#25`** após merge de `/entrar`, `/abrigos` e `/painel`.
+   - Registrar 2–3 entrevistas reais em `docs/PESQUISA.md` (`#3`), revisar no celular (`#28`), fechar vídeos de avatar de IA (`#29`) e realizar os 2 ensaios cronometrados do pitch (`#27`).
