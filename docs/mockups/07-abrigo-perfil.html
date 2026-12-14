@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abrigo Patas do Bem — Perfil do Abrigo — Adoção Pets</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .shelter-banner {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    @media (min-width: 768px) {
+      .shelter-banner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./01-inicio.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+            <circle cx="12" cy="14.5" r="2.2" />
+          </svg>
+        </span>
+        <span>Adoção Pets</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="./02-animais.html">Animais</a>
+        <a href="./06-abrigos.html" class="active">Abrigos</a>
+        <a href="./01-inicio.html#como-funciona">Sobre</a>
+      </nav>
+      <div class="header-actions">
+        <a href="./05-entrar.html" class="btn btn-primary btn-sm">Entrar</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" aria-label="Abrir menu">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top: 24px;">
+    <div class="container">
+      <a href="./06-abrigos.html" style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.875rem; font-weight: 600; color: var(--muted); margin-bottom: 16px;">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+        Voltar para abrigos
+      </a>
+
+      <!-- Cabeçalho do abrigo (somente bairro/cidade) -->
+      <section class="card card-pad" style="margin-bottom: 20px;">
+        <div class="shelter-banner">
+          <div>
+            <span class="badge badge-teal">Abrigo verificado</span>
+            <h1 style="margin-top: 8px;">Abrigo Patas do Bem</h1>
+            <p style="font-size: 0.9375rem; color: var(--muted); margin-top: 4px;">
+              Bairro Cambuí, Campinas — SP (endereço completo privado até o aceite)
+            </p>
+            <p style="margin-top: 12px; max-width: 680px;">
+              Coletivo independente atuando há 6 anos no resgate, castração e reabilitação de cães e gatos em Campinas. Todas as adoções passam por entrevista rápida e são 100% gratuitas.
+            </p>
+          </div>
+          <div style="flex-shrink: 0;">
+            <a href="./09-conexoes.html" class="btn btn-primary btn-lg">Tenho interesse em ajudar</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Necessidades atuais -->
+      <section class="card card-pad" style="background: var(--bg-alt); margin-bottom: 28px;">
+        <h2>O que este abrigo precisa hoje</h2>
+        <div class="tag-row">
+          <span class="badge badge-primary">Adotantes (cães médios)</span>
+          <span class="badge badge-teal">Lar temporário (2 vagas)</span>
+          <span class="badge badge-teal">Voluntários aos sábados</span>
+          <span class="badge badge-neutral">Doação de ração e vermífugos</span>
+        </div>
+      </section>
+
+      <!-- Grade com animais do abrigo -->
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 16px;">
+        <h2>Animais cadastrados por este abrigo</h2>
+        <span style="font-size: 0.875rem; color: var(--muted);">2 animais em destaque</span>
+      </div>
+
+      <div class="grid grid-1 grid-md-3">
+        <article class="card">
+          <div class="pet-media">
+            <img src="./assets/pet-dog-1.jpg" alt="Thor, cachorro caramelo médio" />
+            <div class="pet-media-badges">
+              <span class="badge badge-neutral">Cão</span>
+              <span class="badge badge-teal">Médio</span>
+            </div>
+          </div>
+          <div class="card-pad">
+            <div style="display: flex; justify-content: space-between;">
+              <h3>Thor</h3>
+              <span style="font-size: 0.8125rem; color: var(--muted);">2 anos</span>
+            </div>
+            <p style="font-size: 0.875rem; color: var(--muted); margin-top: 4px;">Castrado • Vacinado</p>
+            <a href="./03-animal-ficha.html" class="btn btn-primary btn-block" style="margin-top: 14px;">Ver ficha</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="pet-media">
+            <img src="./assets/pet-cat-2.jpg" alt="Luna, filhote de gata tigrada" />
+            <div class="pet-media-badges">
+              <span class="badge badge-neutral">Gato</span>
+              <span class="badge badge-teal">Pequeno</span>
+            </div>
+          </div>
+          <div class="card-pad">
+            <div style="display: flex; justify-content: space-between;">
+              <h3>Luna</h3>
+              <span style="font-size: 0.8125rem; color: var(--muted);">4 meses</span>
+            </div>
+            <p style="font-size: 0.875rem; color: var(--muted); margin-top: 4px;">Vacinada • Dócil</p>
+            <a href="./03-animal-ficha.html" class="btn btn-primary btn-block" style="margin-top: 14px;">Ver ficha</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top: 0; padding-top: 0; border-top: none;">
+        <span>Adoção Pets — Segurança: endereço completo nunca é publicado</span>
+        <span>Adoção sempre gratuita.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

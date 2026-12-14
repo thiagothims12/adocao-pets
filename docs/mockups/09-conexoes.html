@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conexões e Sugestões — Adoção Pets</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .conn-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .conn-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .contact-unlocked {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--secondary-soft);
+      border: 1px solid #99E2D8;
+      color: var(--ink);
+      font-size: 0.9375rem;
+    }
+    .contact-locked {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #F7F4EF;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./01-inicio.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+            <circle cx="12" cy="14.5" r="2.2" />
+          </svg>
+        </span>
+        <span>Adoção Pets</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="./02-animais.html">Animais</a>
+        <a href="./06-abrigos.html">Abrigos</a>
+        <a href="./09-conexoes.html" class="active">Conexões</a>
+      </nav>
+      <div class="header-actions">
+        <a href="./08-painel.html" class="btn btn-outline btn-sm">Meu Painel</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" aria-label="Abrir menu">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 24px;">
+        <div>
+          <h1>Conexões</h1>
+          <p style="margin-top: 6px;">Os dados de contato só são liberados após o abrigo aceitar o pedido.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Filtro de conexões">
+          <span class="tab active">Interesses recebidos</span>
+          <span class="tab">Interesses enviados</span>
+        </div>
+      </div>
+
+      <!-- Lista de conexões com os 3 estados -->
+      <div class="grid grid-1" style="gap: 16px;">
+        <!-- 1. Aguardando (ação do abrigo) -->
+        <article class="card card-pad">
+          <div class="conn-header">
+            <div>
+              <span class="badge badge-warning">Aguardando resposta</span>
+              <h3 style="margin-top: 8px;">Mariana Oliveira demonstrou interesse em Thor</h3>
+              <p class="helper" style="margin-top: 2px;">Campinas — SP • Confirmou ser maior de 18 anos • Oferece: Adoção e Lar temporário</p>
+            </div>
+            <a href="./04-pessoa-perfil.html" class="btn btn-outline btn-sm">Ver perfil da pessoa</a>
+          </div>
+          <div class="contact-locked">
+            Contato oculto até o aceite do abrigo (protegido por RLS).
+          </div>
+          <div class="conn-actions">
+            <button type="button" class="btn btn-secondary">Aceitar e liberar contato</button>
+            <button type="button" class="btn btn-danger-outline">Recusar</button>
+          </div>
+        </article>
+
+        <!-- 2. Aceito (contato liberado) -->
+        <article class="card card-pad">
+          <div class="conn-header">
+            <div>
+              <span class="badge badge-teal">Aceito — Contato liberado</span>
+              <h3 style="margin-top: 8px;">Lucas Andrade demonstrou interesse em Luna</h3>
+              <p class="helper" style="margin-top: 2px;">Campinas — SP • Confirmou ser maior de 18 anos • Oferece: Adoção</p>
+            </div>
+            <a href="./04-pessoa-perfil.html" class="btn btn-outline btn-sm">Ver perfil da pessoa</a>
+          </div>
+          <div class="contact-unlocked">
+            <strong>Contato liberado entre as partes:</strong>
+            <div style="margin-top: 6px;">E-mail: <strong>lucas.andrade@exemplo.com</strong> • Telefone/WhatsApp: <strong>(19) 99999-0000</strong></div>
+          </div>
+        </article>
+
+        <!-- 3. Recusado -->
+        <article class="card card-pad">
+          <div class="conn-header">
+            <div>
+              <span class="badge badge-danger">Recusado</span>
+              <h3 style="margin-top: 8px;">Carla Mendes demonstrou interesse em ajudar o abrigo</h3>
+              <p class="helper" style="margin-top: 2px;">São Paulo — SP • Oferta: Lar temporário</p>
+            </div>
+            <span class="helper">13/12/2026</span>
+          </div>
+          <div class="contact-locked">
+            Conexão encerrada. Nenhum dado de contato foi compartilhado.
+          </div>
+        </article>
+      </div>
+
+      <!-- Sugestões para você (Esqueleto) -->
+      <section style="margin-top: 44px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px;">
+          <div>
+            <h2>Sugestões para você</h2>
+            <p style="margin-top: 4px;">Animais e abrigos compatíveis com a sua cidade e o que você busca.</p>
+          </div>
+          <span class="badge badge-neutral">Compatibilidade estimada</span>
+        </div>
+
+        <div class="grid grid-1 grid-md-3">
+          <article class="card">
+            <div class="pet-media">
+              <img src="./assets/pet-dog-1.jpg" alt="Thor" />
+              <div class="pet-media-badges">
+                <span class="badge badge-teal">Compatível</span>
+              </div>
+            </div>
+            <div class="card-pad">
+              <h3>Thor</h3>
+              <p class="helper" style="margin-top: 4px;">Campinas • Cão • Porte Médio</p>
+              <a href="./03-animal-ficha.html" class="btn btn-primary btn-block btn-sm" style="margin-top: 12px;">Ver ficha</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="pet-media">
+              <img src="./assets/pet-cat-1.jpg" alt="Mingau" />
+              <div class="pet-media-badges">
+                <span class="badge badge-teal">Compatível</span>
+              </div>
+            </div>
+            <div class="card-pad">
+              <h3>Mingau</h3>
+              <p class="helper" style="margin-top: 4px;">São Paulo • Gato • Porte Pequeno</p>
+              <a href="./03-animal-ficha.html" class="btn btn-primary btn-block btn-sm" style="margin-top: 12px;">Ver ficha</a>
+            </div>
+          </article>
+
+          <article class="card card-pad" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <span class="badge badge-primary">Abrigo na sua cidade</span>
+              <h3 style="margin-top: 12px;">Abrigo Patas do Bem</h3>
+              <p style="font-size: 0.9375rem; margin-top: 6px;">Precisa de lar temporário e doação de ração em Campinas.</p>
+            </div>
+            <a href="./07-abrigo-perfil.html" class="btn btn-outline btn-block btn-sm" style="margin-top: 16px;">Ver abrigo</a>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

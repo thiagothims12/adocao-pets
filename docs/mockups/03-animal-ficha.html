@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thor — Ficha do Animal — Adoção Pets</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .gallery-wrap {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+      aspect-ratio: 4 / 3;
+    }
+    .gallery-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .gallery-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      background: rgba(31, 26, 56, 0.45);
+      padding: 6px 10px;
+      border-radius: 9999px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.5);
+    }
+    .dot.active {
+      background: #FFFFFF;
+      width: 20px;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .desktop-cta-card {
+      display: none;
+    }
+    @media (min-width: 768px) {
+      .desktop-cta-card {
+        display: block;
+        position: sticky;
+        top: 90px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./01-inicio.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+            <circle cx="12" cy="14.5" r="2.2" />
+          </svg>
+        </span>
+        <span>Adoção Pets</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="./02-animais.html" class="active">Animais</a>
+        <a href="./06-abrigos.html">Abrigos</a>
+        <a href="./01-inicio.html#como-funciona">Sobre</a>
+      </nav>
+      <div class="header-actions">
+        <a href="./05-entrar.html" class="btn btn-primary btn-sm">Entrar</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" aria-label="Abrir menu">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top: 24px;">
+    <div class="container">
+      <a href="./02-animais.html" style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.875rem; font-weight: 600; color: var(--muted); margin-bottom: 16px;">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+        Voltar para animais
+      </a>
+
+      <div class="grid grid-1 grid-split-main" style="gap: 28px;">
+        <!-- Coluna principal -->
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <div class="gallery-wrap">
+            <img src="./assets/pet-dog-1.jpg" alt="Thor, cachorro caramelo com lenço teal olhando para a câmera" />
+            <div class="gallery-dots" aria-label="Indicador de fotos">
+              <span class="dot active"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+          </div>
+
+          <section class="card card-pad">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+              <h1>Thor</h1>
+              <span class="badge badge-teal">Disponível para adoção gratuita</span>
+            </div>
+
+            <div class="tag-row">
+              <span class="badge badge-neutral">Cão</span>
+              <span class="badge badge-neutral">Porte Médio</span>
+              <span class="badge badge-neutral">~2 anos</span>
+              <span class="badge badge-neutral">Macho</span>
+              <span class="badge badge-neutral">Campinas • Cambuí</span>
+            </div>
+
+            <div style="margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border);">
+              <div style="font-size: 0.875rem; font-weight: 700; color: var(--ink); margin-bottom: 8px;">Saúde e convivência</div>
+              <div class="tag-row" style="margin-top: 0;">
+                <span class="badge badge-teal">Castrado</span>
+                <span class="badge badge-teal">Vacinado</span>
+                <span class="badge badge-primary">Sociável com crianças</span>
+                <span class="badge badge-primary">Bom para apartamento</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="card card-pad">
+            <h2>Sobre o animal</h2>
+            <p style="margin-top: 10px;">
+              Thor foi resgatado ainda jovem e hoje está totalmente recuperado, saudável e muito dócil. Gosta de caminhadas tranquilas no fim da tarde, se dá bem com crianças e já está acostumado a passear na guia.
+            </p>
+          </section>
+
+          <!-- Card do abrigo responsável -->
+          <a href="./07-abrigo-perfil.html" class="card card-pad" style="display: block;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+              <div>
+                <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted);">
+                  Abrigo responsável
+                </div>
+                <h3 style="margin-top: 4px;">Abrigo Patas do Bem</h3>
+                <p style="font-size: 0.875rem; color: var(--muted); margin-top: 4px;">Cambuí, Campinas — SP (endereço completo privado)</p>
+              </div>
+              <span class="btn btn-outline btn-sm">Ver abrigo</span>
+            </div>
+            <div class="notice" style="margin-top: 14px;">
+              <svg class="icon" style="color: var(--primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <div>
+                <strong>O que este abrigo precisa hoje:</strong> Precisa de lar temporário, adotantes e ração.
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Coluna lateral desktop -->
+        <aside class="desktop-cta-card card card-pad">
+          <h3>Quer adotar o Thor?</h3>
+          <p style="font-size: 0.9375rem; margin-top: 8px;">
+            Ao enviar interesse, o Abrigo Patas do Bem recebe seu perfil (o que você busca e oferece) e decide liberar o contato.
+          </p>
+          <a href="./09-conexoes.html" class="btn btn-primary btn-lg btn-block" style="margin-top: 18px;">Tenho interesse</a>
+          <p style="font-size: 0.8125rem; color: var(--muted); margin-top: 12px;">
+            Exige confirmação de 18+ anos. Seu contato só aparece após aceite do abrigo.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Botão fixo no rodapé do celular -->
+  <div class="sticky-mobile-cta">
+    <a href="./09-conexoes.html" class="btn btn-primary btn-lg btn-block">Tenho interesse</a>
+    <p style="font-size: 0.75rem; color: var(--muted); text-align: center; margin-top: 6px;">
+      Exige confirmação de 18+ anos. Seu contato só aparece após aceite do abrigo.
+    </p>
+  </div>
+</body>
+</html>

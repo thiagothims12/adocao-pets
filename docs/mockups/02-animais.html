@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animais para adoção — Adoção Pets</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .filter-bar {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 768px) {
+      .filter-bar {
+        grid-template-columns: 1.4fr 1fr 1fr auto;
+        align-items: end;
+      }
+    }
+    .empty-sample {
+      margin-top: 32px;
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      background: var(--bg-alt);
+      padding: 24px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./01-inicio.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+            <circle cx="12" cy="14.5" r="2.2" />
+          </svg>
+        </span>
+        <span>Adoção Pets</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="./02-animais.html" class="active">Animais</a>
+        <a href="./06-abrigos.html">Abrigos</a>
+        <a href="./01-inicio.html#como-funciona">Sobre</a>
+      </nav>
+      <div class="header-actions">
+        <a href="./05-entrar.html" class="btn btn-primary btn-sm">Entrar</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" aria-label="Abrir menu">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div style="margin-bottom: 24px;">
+        <h1>Encontre um novo amigo</h1>
+        <p style="margin-top: 8px;">Filtre por cidade, espécie ou porte para conhecer animais de abrigos verificados.</p>
+      </div>
+
+      <!-- Barra de filtros -->
+      <section class="card card-pad" style="margin-bottom: 24px;" aria-label="Filtros de busca">
+        <form class="filter-bar">
+          <div class="field">
+            <label class="label" for="city">Cidade</label>
+            <select id="city" class="select">
+              <option>Todas as cidades</option>
+              <option selected>Campinas — SP</option>
+              <option>São Paulo — SP</option>
+              <option>Belo Horizonte — MG</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="species">Espécie</label>
+            <select id="species" class="select">
+              <option selected>Todas (Cão e Gato)</option>
+              <option>Cão</option>
+              <option>Gato</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="size">Porte</label>
+            <select id="size" class="select">
+              <option selected>Todos os portes</option>
+              <option>Pequeno</option>
+              <option>Médio</option>
+              <option>Grande</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary">Filtrar</button>
+        </form>
+      </section>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <span style="font-size: 0.875rem; color: var(--muted);">Mostrando 3 animais disponíveis</span>
+        <span class="badge badge-teal">Adoção gratuita</span>
+      </div>
+
+      <!-- Grade de cards -->
+      <div class="grid grid-1 grid-md-3">
+        <article class="card">
+          <div class="pet-media">
+            <img src="./assets/pet-dog-1.jpg" alt="Thor, cachorro caramelo médio" />
+            <div class="pet-media-badges">
+              <span class="badge badge-neutral">Cão</span>
+              <span class="badge badge-teal">Médio</span>
+            </div>
+          </div>
+          <div class="card-pad">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <h3>Thor</h3>
+              <span style="font-size: 0.8125rem; color: var(--muted);">~2 anos</span>
+            </div>
+            <p style="font-size: 0.875rem; color: var(--muted); margin-top: 4px;">Campinas • Cambuí</p>
+            <p style="margin-top: 10px; font-size: 0.875rem;">
+              Abrigo: <a href="./07-abrigo-perfil.html" style="font-weight: 600; color: var(--secondary-hover); text-decoration: underline;">Abrigo Patas do Bem</a>
+            </p>
+            <a href="./03-animal-ficha.html" class="btn btn-primary btn-block" style="margin-top: 14px;">Ver ficha</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="pet-media">
+            <img src="./assets/pet-cat-1.jpg" alt="Mingau, gato preto e branco" />
+            <div class="pet-media-badges">
+              <span class="badge badge-neutral">Gato</span>
+              <span class="badge badge-teal">Pequeno</span>
+            </div>
+          </div>
+          <div class="card-pad">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <h3>Mingau</h3>
+              <span style="font-size: 0.8125rem; color: var(--muted);">~1 ano</span>
+            </div>
+            <p style="font-size: 0.875rem; color: var(--muted); margin-top: 4px;">São Paulo • Vila Mariana</p>
+            <p style="margin-top: 10px; font-size: 0.875rem;">
+              Abrigo: <a href="./07-abrigo-perfil.html" style="font-weight: 600; color: var(--secondary-hover); text-decoration: underline;">Projeto Bigodes</a>
+            </p>
+            <a href="./03-animal-ficha.html" class="btn btn-primary btn-block" style="margin-top: 14px;">Ver ficha</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="pet-media">
+            <img src="./assets/pet-cat-2.jpg" alt="Luna, filhote de gata tigrada" />
+            <div class="pet-media-badges">
+              <span class="badge badge-neutral">Gato</span>
+              <span class="badge badge-teal">Pequeno</span>
+            </div>
+          </div>
+          <div class="card-pad">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <h3>Luna</h3>
+              <span style="font-size: 0.8125rem; color: var(--muted);">~4 meses</span>
+            </div>
+            <p style="font-size: 0.875rem; color: var(--muted); margin-top: 4px;">Belo Horizonte • Savassi</p>
+            <p style="margin-top: 10px; font-size: 0.875rem;">
+              Abrigo: <a href="./07-abrigo-perfil.html" style="font-weight: 600; color: var(--secondary-hover); text-decoration: underline;">Lar Amigo BH</a>
+            </p>
+            <a href="./03-animal-ficha.html" class="btn btn-primary btn-block" style="margin-top: 14px;">Ver ficha</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Exemplo de estado vazio (conforme requisito do mockup) -->
+      <section class="empty-sample" aria-label="Exemplo de estado vazio">
+        <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px;">
+          Referência visual — Estado vazio
+        </div>
+        <h3>Nenhum animal encontrado com esses filtros</h3>
+        <p style="margin-top: 6px; font-size: 0.9375rem;">Tente ampliar a cidade ou limpar os filtros ativos para ver mais animais.</p>
+        <button type="button" class="btn btn-outline btn-sm" style="margin-top: 14px;">Limpar filtros</button>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top: 0; padding-top: 0; border-top: none;">
+        <span>Adoção Pets — Adoção 100% gratuita</span>
+        <span>Nunca pague taxa antecipada ou frete por um animal.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
