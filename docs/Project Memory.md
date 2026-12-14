@@ -1,18 +1,18 @@
 # Project Memory — Projeto SocialPet
 
 **Última atualização:** 2026-12-13
-**Status atual:** Git instalado e configurado para Thiago (`Thiago Marque Soares`), repositório local `adocao-pets` inicializado com arquivos base (`.gitignore`, `LICENSE`, `README.md`, `.github/ISSUE_TEMPLATE/ticket.md`) e guias da Elisama. Pesquisa de 6 concorrentes concluída em `docs/PESQUISA.md`. Nenhum código da aplicação Next.js criado ainda.
+**Status atual:** Repositório publicado em `https://github.com/thiagothims12/adocao-pets`. Documentação base (`DIFERENCIAL.md`, `Knowledge Base.md`, `SITEMAP.md`, `DESIGN.md`, `Component Status.md`, `Painel.md`) e workflows (`/session-start`, `/session-end`) preparados na branch `docs/1-diferencial-e-base-doc`. Nenhum código Next.js criado ainda.
 
 ## Onde paramos
-- Briefing completo salvo em [Exercicio rede social de adocao de animais.md](../Exercicio%20rede%20social%20de%20adocao%20de%20animais.md).
-- Regras do projeto e do agente configuradas em [GEMINI.md](../GEMINI.md) e `.agents/rules/`.
-- Divisão de tarefas entre **Thiago** e **Elisama** registrada em [DIVISAO-TRABALHO.md](./DIVISAO-TRABALHO.md).
-- Pesquisa dos 6 concorrentes e referência visual **MiauMundo** registradas em [PESQUISA.md](./PESQUISA.md).
-- Guias de Git/GitHub para a Elisama salvos em [Guia_Git_e_GitHub_SocialPet.pdf](./Guia_Git_e_GitHub_SocialPet.pdf) e [GUIA-ELISAMA.md](./GUIA-ELISAMA.md).
-- Repositório Git local `adocao-pets` inicializado na branch `main`, conectado ao remoto `https://github.com/thiagothims12/adocao-pets.git`.
+- Git configurado para **Thiago Marque Soares** e repositório `adocao-pets` enviado para `origin/main`.
+- Guias de setup para a **Elisama** prontos em [GUIA-ELISAMA.md](./GUIA-ELISAMA.md) e [Guia_Git_e_GitHub_SocialPet.pdf](./Guia_Git_e_GitHub_SocialPet.pdf).
+- Pesquisa dos 6 concorrentes e referência **MiauMundo** concluída em [PESQUISA.md](./PESQUISA.md).
+- **Diferencial aprovado (Opção 1):** conexão em mão dupla com privacidade (perfis estruturados para abrigo e pessoa; contato liberado só após aceite do abrigo), registrado em [DIFERENCIAL.md](./DIFERENCIAL.md).
+- Regras de negócio, sitemap, design system (`Tailwind + shadcn/ui + Lucide`, paleta `#FFFDF7` / `#FFF4E8` / `#FF6B4A` / `#15B8A6`, fontes `Fredoka` + `Plus Jakarta Sans`) e status inicial criados em `docs/`.
 
 ## Próximos passos
-1. **Thiago:** verificar/criar conta no GitHub com `marquessoaresthiago@gmail.com`, criar o repositório público vazio `adocao-pets`, enviar o primeiro push daqui, convidar a Elisama e proteger a branch `main`.
-2. **Elisama:** aceitar convite, instalar Git, configurar usuário/e-mail dela e clonar `adocao-pets`.
-3. **Thiago e Elisama:** definir a frase do diferencial (`docs/DIFERENCIAL.md`), revisar `docs/Knowledge Base.md`, `docs/SITEMAP.md` e `docs/DESIGN.md` antes de criar os mockups no Stitch.
-4. Conectar MCPs (GitHub, Context7, Supabase e Stitch) e criar as issues iniciais no Kanban.
+1. **Thiago (no GitHub):** convidar a Elisama em *Collaborators*, ativar proteção da `main` (PR + 1 aprovação), criar o quadro Kanban em *Projects* e revisar/aprovar o Pull Request da branch `docs/1-diferencial-e-base-doc`.
+2. **Elisama:** aceitar convite, instalar Git, clonar `adocao-pets` e abrir no Antigravity.
+3. **Dupla (opcional de fim de semana):** registrar 2–3 conversas reais na seção 4 de `docs/PESQUISA.md`.
+4. **Segunda (14/12) — Design & Mockups:** gerar os mockups mobile e desktop no Stitch (4 telas cada, conforme divisão), salvar em `docs/mockups/` e criar os tickets no Kanban.
+5. **Terça (15/12) — Esqueleto:** inicializar projeto Next.js + Tailwind + shadcn/ui + rotas vazias + Vercel + Supabase + Playwright.
