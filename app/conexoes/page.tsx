@@ -1,23 +1,39 @@
-import { RouteSkeletonPage } from '@/components/layout/route-skeleton-page';
+import type { Metadata } from 'next';
+import { ConnectionsBoard } from '@/components/connections/connections-board';
+import { fetchConnectionTargetPreview } from '@/lib/supabase/connections';
 
-export default function ConnectionsPage() {
+export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: 'Conexões — Adoção Pets',
+  description:
+    'Envie interesse com confirmação 18+ e acompanhe suas solicitações com privacidade até o aceite do abrigo.',
+};
+
+interface ConnectionsSearchParams {
+  abrigo?: string | string[];
+  animal?: string | string[];
+}
+
+function pickParam(value: string | string[] | undefined): string {
+  return Array.isArray(value) ? (value[0] ?? '') : (value ?? '');
+}
+
+export default async function ConnectionsPage({
+  searchParams,
+}: {
+  searchParams: Promise<ConnectionsSearchParams>;
+}) {
+  const resolved = await searchParams;
+  const shelterId = pickParam(resolved.abrigo);
+  const animalId = pickParam(resolved.animal);
+  const target = await fetchConnectionTargetPreview(shelterId, animalId);
+
   return (
-    <RouteSkeletonPage
-      routeLabel="/conexoes"
-      title="Conexões e Sugestões"
-      description="Envio de interesse com confirmação de 18+, lista de interesses enviados/recebidos, aceite ou recusa pelo abrigo com liberação de contato e sugestões."
-      owner="Thiago & Elisama"
-      ticketNumber="#21, #22 e #23"
-      plannedItems={[
-        'Envio de interesse com confirmação de 18+ anos (#21)',
-        'Aceite/recusa pelo abrigo liberando dados de contato apenas quando Aceito (#22)',
-        'Seção inferior de sugestões compatíveis em formato esqueleto (#23)',
-      ]}
-      quickLinks={[
-        { href: '/animais', label: 'Explorar animais' },
-        { href: '/abrigos', label: 'Explorar abrigos' },
-        { href: '/painel', label: 'Voltar ao painel' },
-      ]}
-    />
+    <section className="py-9 md:py-12">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <ConnectionsBoard target={target} />
+      </div>
+    </section>
   );
 }
