@@ -1,21 +1,26 @@
 # Project Memory — Projeto SocialPet
 
-**Última atualização:** 2026-12-14
-**Status atual:** Colaboração ativa em dupla no GitHub (`thiagothims12` + `elisamalves21-bot`) com `main` protegida, Vercel Hobby publicada em `https://adocao-pets-olive.vercel.app/` (prévia por PR ativa), banco Supabase com schema + RLS + seed aplicados (`#14` e `#15`), plano de negócio e slides do pitch consolidados (`#26` e `/pitch` `#27`), e parte pública/conexões avançada.
+**Última atualização:** 2026-12-14 (fim do dia — Lado A e Lado B completos!)
+**Prazo final combinado:** Quarta-feira, **16/12/2026**
+**Status atual:** Todo o código do MVP (Lado A + Lado B) está implementado e validado com `eslint`, TypeScript e `next build`, com deploy ativo na Vercel Hobby (`https://adocao-pets-olive.vercel.app/`) e banco Supabase populado (`#14` e `#15`).
 
 ## Onde paramos
-- **Colaboração e infra concluídas e mescladas na `main`:**
-  - Elisama (`elisamalves21-bot`) adicionada como colaboradora, aprovando e integrando os PRs `#1`, `#2`, `#30` (mockups), `#31` (`#12` esqueleto Next.js), `#33` (`#13` Vercel), `#36` (`#18` `/pessoas/[id]`), `#38` (`#21` `/conexoes` envio 18+ e RLS), `#39` (`#26` `PLANO-DE-NEGOCIO.md`) e `#40` (`#27` `PITCH.md` e `/pitch`).
-  - Banco Supabase e seed de 5 abrigos + 20 animais criados pela Elisama e mesclados nos PRs `#32` (`#14`) e `#37` (`#15`).
-- **Pull Requests abertos aguardando revisão e merge:**
-  - **PR #42 (Elisama — `#16`):** tela `/entrar` (cadastro, login e tipo de conta) — Vercel `SUCCESS`.
-  - **PR #34 (Thiago — `#24`):** páginas `/` e `/sobre` — Vercel `SUCCESS`.
-  - **PR #35 (Thiago — `#20`):** catálogo `/animais` e ficha `/animais/[id]` — Vercel `SUCCESS`.
-  - **PR #41 (Thiago — `Ref #25`):** setup `@playwright/test`, `.github/workflows/playwright.yml` e testes base (desktop + mobile) — `Lint, Build e Playwright` e Vercel `SUCCESS`.
+- **Mesclados na `main`:**
+  - Base documental, skills, mockups (`#1`, `#2`, `#30`), esqueleto Next.js (`#31`), deploy Vercel (`#33`), plano de negócio (`#39` / `#26`) e pitch interativo (`/pitch` `#40` / `#27`).
+  - Banco Supabase com 7 tabelas, RLS e Storage 2 MB (`#32` / `#14`) + seed de 5 abrigos e 20 animais (`#37` / `#15`) executados no projeto de teste.
+  - Todas as telas públicas do Lado A: `/` e `/sobre` (`#34` / `#24`), `/animais` e `/animais/[id]` (`#35` / `#20`), `/pessoas/[id]` (`#36` / `#18`) e envio 18+ em `/conexoes` (`#38` / `#21`).
+  - Setup Playwright + GitHub Actions CI (`#41` / `#25` base).
+  - Telas do Lado B já mescladas: `/entrar` (`#42` / `#16`) e `/abrigos` + `/abrigos/[id]` (`#44` / `#17`).
+- **Branches da Elisama enviadas aguardando revisão/merge do Thiago:**
+  - `feat/19-meu-painel-e-upload-fotos` (**Issue `#19`**): `/painel` com edição de perfil de abrigo e pessoa, contato protegido e upload de fotos ≤ 2 MB com `alt_text`.
+  - `feat/22-23-aceite-recusa-e-sugestoes` (**Issues `#22` e `#23`**): `PATCH /api/connections` com RLS, botões Aceitar/Recusar liberando contato e esqueleto de "Sugestões para você".
+  - `test/25-fluxos-lado-b` (**Ref `#25`**): testes E2E Playwright dos Fluxos 2 e 4 (`desktop` 1280px e `mobile` 390px).
+  - `docs/session-end-elisama-2026-12-14`: roteiro de vídeo da Elisama (`docs/ROTEIRO-VIDEO-ELISAMA.md`, `#29`) e atualização de memória/status.
 
-## Próximos passos
-1. **Thiago:** revisar/aprovar o **PR #42** (`#16` `/entrar`) da Elisama; configurar `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY` da Elisama no `.env.local`, na Vercel e nas variáveis do repositório para o GitHub Actions.
-2. **Elisama:** revisar/aprovar os PRs **#34** (`#24`), **#35** (`#20`) e **#41** (`#25` base), e avançar nas telas restantes do Lado B: **#17** (`/abrigos` e `/abrigos/[id]`), **#19** (`/painel`), **#22** (aceite/recusa em `/conexoes`) e **#23** (esqueleto de sugestões).
-3. **Dupla (conjunta):**
-   - Completar os cenários E2E autenticados dos Fluxos 1, 2, 3 e 4 na **Issue `#25`** após merge de `/entrar`, `/abrigos` e `/painel`.
-   - Registrar 2–3 entrevistas reais em `docs/PESQUISA.md` (`#3`), revisar no celular (`#28`), fechar vídeos de avatar de IA (`#29`) e realizar os 2 ensaios cronometrados do pitch (`#27`).
+## Próximos passos (Terça 15/12 e Quarta 16/12)
+1. **Troca de chaves públicas do Supabase (prioridade #1):** enviar `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY` no privado para o Thiago configurar na Vercel e nas variáveis do GitHub Actions.
+2. **Revisão final dos PRs abertos do Lado B (`#19`, `#22/#23`, `#25` e `docs/session-end-elisama-2026-12-14`)** pelo Thiago.
+3. **Teste completo no celular na prévia da Vercel (`#28`):** validar cadastro de abrigo, publicação de animal com foto ≤ 2 MB, envio de interesse 18+ e aceite liberando contato.
+4. **Entrevistas rápidas (`#3`):** registrar 2–3 aprendizados reais em `docs/PESQUISA.md`.
+5. **Vídeos de avatar de IA (`#29`):** gravar e gerar os vídeos individuais (usando `docs/ROTEIRO-VIDEO-ELISAMA.md` e `docs/ROTEIRO-VIDEO-THIAGO.md`) e colocar os links no `README.md`.
+6. **Ensaios do pitch (`#27`):** revisar `docs/PLANO-DE-NEGOCIO.md` e fazer 2 ensaios cronometrados em dupla antes da entrega de quarta (16/12).
