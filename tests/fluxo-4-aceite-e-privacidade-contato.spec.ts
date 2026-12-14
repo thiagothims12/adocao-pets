@@ -26,7 +26,7 @@ test.describe('Fluxo 4 — Aceite/recusa pelo abrigo, privacidade de contato e s
     const response = await page.goto('/conexoes', { waitUntil: 'networkidle' });
     expect(response?.status()).toBeLessThan(400);
 
-    await expect(page.getByRole('heading', { name: 'Conexões' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Conexões', exact: true })).toBeVisible();
     await expect(
       page.getByText('Os dados de contato só são liberados após o abrigo aceitar o pedido.')
     ).toBeVisible();
