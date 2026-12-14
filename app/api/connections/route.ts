@@ -370,3 +370,137 @@ export async function POST(request: NextRequest) {
     );
   }
 }
+
+/**
+ * Permite que SOMENTE o abrigo envolvido aceite ou recuse uma conexão pendente (Issue #22).
+ * Ao aceitar, a política RLS de `profile_contacts` libera automaticamente o contato entre as partes.
+ */
+export async function PATCH(request: NextRequest) {
+  const config = getSupabaseConfig();
+  if (!config) {
+    return NextResponse.json(
+      { error: 'Conexão com o banco de dados ainda não configurada neste ambiente.' },
+      { status: 503 }
+    );
+  }
+
+  const accessToken = extractAccessTokenFromHeaders(
+    request.headers.get('authorization'),
+    request.cookies.getAll()
+  );
+
+  if (!accessToken) {
+    return NextResponse.json(
+      { error: 'Entre na conta do abrigo antes de responder uma solicitação.' },
+      { status: 401 }
+    );
+  }
+
+  const user = await resolveAuthenticatedUser(config.url, config.anonKey, accessToken);
+  if (!user) {
+    return NextResponse.json(
+      { error: 'Sua sessão expirou ou é inválida. Faça login novamente em /entrar.' },
+      { status: 401 }
+    );
+  }
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: 'Corpo da requisição inválido.' }, { status: 400 });
+  }
+
+  const payload = (body ?? {}) as Record<string, unknown>;
+  const connectionId =
+    typeof payload.connectionId === 'string' ? payload.connectionId.trim() : '';
+  const decision = payload.decision;
+
+  if (!UUID_REGEX.test(connectionId)) {
+    return NextResponse.json(
+      { error: 'Identificador da conexão inválido.' },
+      { status: 400 }
+    );
+  }
+
+  if (decision !== 'aceita' && decision !== 'recusada') {
+    return NextResponse.json(
+      { error: 'Decisão inválida. Escolha aceitar ou recusar a solicitação.' },
+      { status: 400 }
+    );
+  }
+
+  const authHeaders = {
+    apikey: config.anonKey,
+    Authorization: `Bearer ${accessToken}`,
+  };
+
+  try {
+    const updateRes = await fetch(
+      `${config.url}/rest/v1/connections?id=eq.${encodeURIComponent(connectionId)}&shelter_id=eq.${encodeURIComponent(user.id)}&status=eq.pendente`,
+      {
+        method: 'PATCH',
+        headers: {
+          ...authHeaders,
+          'Content-Type': 'application/json',
+          Prefer: 'return=representation',
+        },
+        body: JSON.stringify({ status: decision }),
+        cache: 'no-store',
+      }
+    );
+
+    if (!updateRes.ok) {
+      return NextResponse.json(
+        { error: 'Não foi possível atualizar o status da solicitação agora.' },
+        { status: 400 }
+      );
+    }
+
+    const updatedRows = (await updateRes.json()) as RawConnectionRow[];
+    const updated = Array.isArray(updatedRows) ? updatedRows[0] : undefined;
+
+    if (!updated) {
+      return NextResponse.json(
+        {
+          error:
+            'Apenas o abrigo responsável por uma solicitação pendente pode aceitar ou recusar este pedido.',
+        },
+        { status: 403 }
+      );
+    }
+
+    let unlockedContact: { email: string; whatsapp: string } | null = null;
+    if (decision === 'aceita') {
+      const contactRes = await fetch(
+        `${config.url}/rest/v1/profile_contacts?select=profile_id,contact_email,contact_whatsapp&profile_id=eq.${encodeURIComponent(updated.seeker_id)}&limit=1`,
+        { headers: authHeaders, cache: 'no-store' }
+      );
+
+      if (contactRes.ok) {
+        const contactRows = (await contactRes.json()) as RawContactLookup[];
+        const contact = Array.isArray(contactRows) ? contactRows[0] : undefined;
+        if (contact) {
+          unlockedContact = {
+            email: contact.contact_email?.trim() || '',
+            whatsapp: contact.contact_whatsapp?.trim() || '',
+          };
+        }
+      }
+    }
+
+    return NextResponse.json({
+      connection: updated,
+      unlockedContact,
+      message:
+        decision === 'aceita'
+          ? 'Solicitação aceita! Os dados de contato foram liberados entre as partes.'
+          : 'Solicitação recusada. Nenhum dado de contato foi compartilhado.',
+    });
+  } catch {
+    return NextResponse.json(
+      { error: 'Erro de rede ao responder a solicitação.' },
+      { status: 500 }
+    );
+  }
+}

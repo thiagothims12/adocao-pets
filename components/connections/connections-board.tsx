@@ -2,8 +2,19 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { AlertCircle, Inbox, Lock, RefreshCw, Send, Sparkles } from 'lucide-react';
+import {
+  AlertCircle,
+  Check,
+  CheckCircle2,
+  Inbox,
+  Loader2,
+  Lock,
+  RefreshCw,
+  Send,
+  X,
+} from 'lucide-react';
 import { InterestForm } from '@/components/connections/interest-form';
+import { SuggestionsSection } from '@/components/connections/suggestions-section';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -42,7 +53,15 @@ function formatDatePtBr(isoDate: string): string {
   }
 }
 
-function ConnectionCard({ item }: { item: ConnectionItem }) {
+type DecisionType = 'aceita' | 'recusada';
+
+interface ConnectionCardProps {
+  item: ConnectionItem;
+  busyDecision: DecisionType | null;
+  onDecision: (connectionId: string, decision: DecisionType) => void;
+}
+
+function ConnectionCard({ item, busyDecision, onDecision }: ConnectionCardProps) {
   const isReceived = item.direction === 'received';
   const headline = isReceived
     ? item.animalName
@@ -84,9 +103,54 @@ function ConnectionCard({ item }: { item: ConnectionItem }) {
         </div>
 
         {item.status === 'pendente' && (
-          <div className="mt-4 flex items-center gap-2 rounded-xl border border-[#E8E1D9] bg-[#F7F4EF] px-3.5 py-3 text-sm text-[#6E678A]">
-            <Lock className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>Contato oculto até o aceite do abrigo (protegido por RLS).</span>
+          <div className="mt-4 space-y-3">
+            <div className="flex items-center gap-2 rounded-xl border border-[#E8E1D9] bg-[#F7F4EF] px-3.5 py-3 text-sm text-[#6E678A]">
+              <Lock className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Contato oculto até o aceite do abrigo (protegido por RLS).</span>
+            </div>
+
+            {isReceived && (
+              <div className="flex flex-wrap gap-2.5">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  disabled={busyDecision !== null}
+                  onClick={() => onDecision(item.id, 'aceita')}
+                >
+                  {busyDecision === 'aceita' ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      Aceitando...
+                    </>
+                  ) : (
+                    <>
+                      <Check className="h-4 w-4" aria-hidden="true" />
+                      Aceitar e liberar contato
+                    </>
+                  )}
+                </Button>
+
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={busyDecision !== null}
+                  onClick={() => onDecision(item.id, 'recusada')}
+                  className="border-[#DC2626]/40 text-[#DC2626] hover:border-[#DC2626] hover:bg-red-50 hover:text-[#B91C1C]"
+                >
+                  {busyDecision === 'recusada' ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      Recusando...
+                    </>
+                  ) : (
+                    <>
+                      <X className="h-4 w-4" aria-hidden="true" />
+                      Recusar
+                    </>
+                  )}
+                </Button>
+              </div>
+            )}
           </div>
         )}
 
@@ -134,6 +198,9 @@ export function ConnectionsBoard({ target }: ConnectionsBoardProps) {
   const [configured, setConfigured] = useState(true);
   const [authenticated, setAuthenticated] = useState(false);
   const [connections, setConnections] = useState<ConnectionItem[]>([]);
+  const [decidingMap, setDecidingMap] = useState<Record<string, DecisionType | null>>({});
+  const [decisionError, setDecisionError] = useState<string | null>(null);
+  const [decisionSuccess, setDecisionSuccess] = useState<string | null>(null);
 
   const fetchConnectionsPayload = useCallback(async () => {
     const response = await fetch('/api/connections', {
@@ -185,6 +252,13 @@ export function ConnectionsBoard({ target }: ConnectionsBoardProps) {
         setConfigured(result.configured);
         setAuthenticated(result.authenticated);
         setConnections(result.connections);
+        if (result.authenticated) {
+          const hasReceived = result.connections.some((item) => item.direction === 'received');
+          const hasSent = result.connections.some((item) => item.direction === 'sent');
+          if (hasReceived && !hasSent) {
+            setActiveTab('received');
+          }
+        }
         setError(null);
       })
       .catch((err: unknown) => {
@@ -201,6 +275,56 @@ export function ConnectionsBoard({ target }: ConnectionsBoardProps) {
       active = false;
     };
   }, [fetchConnectionsPayload]);
+
+  async function handleDecision(connectionId: string, decision: DecisionType) {
+    setDecisionError(null);
+    setDecisionSuccess(null);
+    setDecidingMap((prev) => ({ ...prev, [connectionId]: decision }));
+
+    try {
+      const response = await fetch('/api/connections', {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          ...getBrowserTokenHeaders(),
+        },
+        body: JSON.stringify({ connectionId, decision }),
+      });
+
+      const data = (await response.json()) as {
+        unlockedContact?: { email: string; whatsapp: string } | null;
+        message?: string;
+        error?: string;
+      };
+
+      if (!response.ok) {
+        setDecisionError(data.error || 'Não foi possível responder esta solicitação agora.');
+        return;
+      }
+
+      setConnections((prev) =>
+        prev.map((item) =>
+          item.id === connectionId
+            ? {
+                ...item,
+                status: decision,
+                unlockedContact: decision === 'aceita' ? (data.unlockedContact ?? null) : null,
+              }
+            : item
+        )
+      );
+      setDecisionSuccess(
+        data.message ||
+          (decision === 'aceita'
+            ? 'Solicitação aceita! Contato liberado entre as partes.'
+            : 'Solicitação recusada com segurança.')
+      );
+    } catch {
+      setDecisionError('Erro de conexão ao responder o pedido. Tente novamente.');
+    } finally {
+      setDecidingMap((prev) => ({ ...prev, [connectionId]: null }));
+    }
+  }
 
   const sentItems = connections.filter((item) => item.direction === 'sent');
   const receivedItems = connections.filter((item) => item.direction === 'received');
@@ -265,6 +389,26 @@ export function ConnectionsBoard({ target }: ConnectionsBoardProps) {
           </button>
         </div>
       </div>
+
+      {decisionError && (
+        <div
+          role="alert"
+          className="mb-4 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-[#DC2626]"
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{decisionError}</span>
+        </div>
+      )}
+
+      {decisionSuccess && (
+        <div
+          role="status"
+          className="mb-4 flex items-start gap-2.5 rounded-xl border border-[#15B8A6]/40 bg-[#E6FAF7] p-4 text-sm text-[#0B7468]"
+        >
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{decisionSuccess}</span>
+        </div>
+      )}
 
       {/* Estado carregando */}
       {loading ? (
@@ -348,28 +492,17 @@ export function ConnectionsBoard({ target }: ConnectionsBoardProps) {
       ) : (
         <div className="space-y-4">
           {visibleItems.map((item) => (
-            <ConnectionCard key={item.id} item={item} />
+            <ConnectionCard
+              key={item.id}
+              item={item}
+              busyDecision={decidingMap[item.id] ?? null}
+              onDecision={(id, decision) => void handleDecision(id, decision)}
+            />
           ))}
         </div>
       )}
 
-      {/* Espaço reservado para Issue #23 (Sugestões para você) */}
-      <section className="mt-10 rounded-2xl border border-dashed border-[#E8E1D9] bg-[#FFFDF7] p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <Sparkles className="h-5 w-5 text-[#FF6B4A]" aria-hidden="true" />
-            <div>
-              <h2 className="font-display text-xl font-semibold text-[#1F1A38]">
-                Sugestões para você
-              </h2>
-              <p className="text-sm text-[#6E678A]">
-                Espaço preparado para animais e abrigos compatíveis com o seu perfil (Issue #23).
-              </p>
-            </div>
-          </div>
-          <Badge variant="neutral">Em breve (#23)</Badge>
-        </div>
-      </section>
+      <SuggestionsSection />
     </div>
   );
 }
