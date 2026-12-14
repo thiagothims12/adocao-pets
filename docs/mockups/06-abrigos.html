@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abrigos — Adoção Pets</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .shelter-filter {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 768px) {
+      .shelter-filter {
+        grid-template-columns: 1.5fr 1fr auto;
+        align-items: end;
+      }
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./01-inicio.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+            <circle cx="12" cy="14.5" r="2.2" />
+          </svg>
+        </span>
+        <span>Adoção Pets</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="./02-animais.html">Animais</a>
+        <a href="./06-abrigos.html" class="active">Abrigos</a>
+        <a href="./01-inicio.html#como-funciona">Sobre</a>
+      </nav>
+      <div class="header-actions">
+        <a href="./05-entrar.html" class="btn btn-primary btn-sm">Entrar</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" aria-label="Abrir menu">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div style="margin-bottom: 24px;">
+        <h1>Abrigos e ONGs parceiras</h1>
+        <p style="margin-top: 8px;">Veja o que cada abrigo precisa hoje e como você pode ajudar além da adoção.</p>
+      </div>
+
+      <section class="card card-pad" style="margin-bottom: 24px;">
+        <form class="shelter-filter">
+          <div class="field">
+            <label class="label" for="city-filter">Cidade</label>
+            <select id="city-filter" class="select">
+              <option selected>Todas as cidades</option>
+              <option>Campinas — SP</option>
+              <option>São Paulo — SP</option>
+              <option>Belo Horizonte — MG</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="need-filter">Necessidade principal</label>
+            <select id="need-filter" class="select">
+              <option selected>Qualquer necessidade</option>
+              <option>Adotantes</option>
+              <option>Lar temporário</option>
+              <option>Voluntários</option>
+              <option>Doações</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-secondary">Buscar abrigos</button>
+        </form>
+      </section>
+
+      <div class="grid grid-1 grid-md-3">
+        <article class="card card-pad">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
+            <div>
+              <h3>Abrigo Patas do Bem</h3>
+              <p style="font-size: 0.875rem; color: var(--muted); margin-top: 4px;">Cambuí, Campinas — SP</p>
+            </div>
+            <span class="badge badge-neutral">6 animais</span>
+          </div>
+          <p style="font-size: 0.9375rem; margin-top: 12px;">
+            Resgate de cães adultos e filhotes com foco em adoção responsável e lares temporários.
+          </p>
+          <div style="margin-top: 14px;">
+            <div style="font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase;">Precisa hoje de:</div>
+            <div class="tag-row" style="margin-top: 8px;">
+              <span class="badge badge-primary">Adotantes</span>
+              <span class="badge badge-teal">Lar temporário</span>
+              <span class="badge badge-neutral">Doações (ração)</span>
+            </div>
+          </div>
+          <a href="./07-abrigo-perfil.html" class="btn btn-outline btn-block" style="margin-top: 18px;">Ver abrigo e animais</a>
+        </article>
+
+        <article class="card card-pad">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
+            <div>
+              <h3>Projeto Bigodes</h3>
+              <p style="font-size: 0.875rem; color: var(--muted); margin-top: 4px;">Vila Mariana, São Paulo — SP</p>
+            </div>
+            <span class="badge badge-neutral">8 animais</span>
+          </div>
+          <p style="font-size: 0.9375rem; margin-top: 12px;">
+            Abrigo especializado em gatos resgatados, castração e socialização para apartamentos.
+          </p>
+          <div style="margin-top: 14px;">
+            <div style="font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase;">Precisa hoje de:</div>
+            <div class="tag-row" style="margin-top: 8px;">
+              <span class="badge badge-primary">Adotantes</span>
+              <span class="badge badge-teal">Voluntários</span>
+              <span class="badge badge-neutral">Areia higiênica</span>
+            </div>
+          </div>
+          <a href="./07-abrigo-perfil.html" class="btn btn-outline btn-block" style="margin-top: 18px;">Ver abrigo e animais</a>
+        </article>
+
+        <article class="card card-pad">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
+            <div>
+              <h3>Lar Amigo BH</h3>
+              <p style="font-size: 0.875rem; color: var(--muted); margin-top: 4px;">Savassi, Belo Horizonte — MG</p>
+            </div>
+            <span class="badge badge-neutral">4 animais</span>
+          </div>
+          <p style="font-size: 0.9375rem; margin-top: 12px;">
+            Rede de cuidadores independentes acolhendo filhotes e animais idosos em recuperação.
+          </p>
+          <div style="margin-top: 14px;">
+            <div style="font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase;">Precisa hoje de:</div>
+            <div class="tag-row" style="margin-top: 8px;">
+              <span class="badge badge-teal">Lar temporário</span>
+              <span class="badge badge-teal">Voluntários</span>
+              <span class="badge badge-neutral">Doações</span>
+            </div>
+          </div>
+          <a href="./07-abrigo-perfil.html" class="btn btn-outline btn-block" style="margin-top: 18px;">Ver abrigo e animais</a>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top: 0; padding-top: 0; border-top: none;">
+        <span>Adoção Pets — Privacidade: exibimos apenas bairro e cidade dos abrigos.</span>
+        <span>Adoção 100% gratuita.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

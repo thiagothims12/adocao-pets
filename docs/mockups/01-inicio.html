@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adoção Pets — Conectando abrigos e pessoas</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .hero {
+      padding: 36px 0 44px;
+    }
+    .hero-grid {
+      display: grid;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .hero { padding: 56px 0 64px; }
+      .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 40px; }
+    }
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    @media (min-width: 540px) {
+      .hero-actions { flex-direction: row; flex-wrap: wrap; }
+    }
+    .hero-photo-wrap {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      background: var(--bg-alt);
+      aspect-ratio: 4 / 3;
+    }
+    .hero-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-float-card {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-family: var(--font-display);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .step-num.teal {
+      background: var(--secondary-soft);
+      color: var(--secondary-hover);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./01-inicio.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+            <circle cx="12" cy="14.5" r="2.2" />
+          </svg>
+        </span>
+        <span>Adoção Pets</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="./02-animais.html">Animais</a>
+        <a href="./06-abrigos.html">Abrigos</a>
+        <a href="#como-funciona">Sobre</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="./05-entrar.html" class="btn btn-primary btn-sm">Entrar</a>
+      </div>
+
+      <button type="button" class="mobile-menu-btn" aria-label="Abrir menu">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge badge-teal" style="margin-bottom: 14px;">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            Adoção 100% gratuita e contato protegido
+          </span>
+          <h1>Conectamos abrigos que precisam de apoio a pessoas prontas para adotar ou ajudar</h1>
+          <p style="margin-top: 16px; font-size: 1.0625rem;">
+            Veja em um só lugar os animais disponíveis, o que cada abrigo precisa hoje e como você pode ajudar com adoção, lar temporário, voluntariado ou doações.
+          </p>
+          <div class="hero-actions">
+            <a href="./02-animais.html" class="btn btn-primary btn-lg">Quero adotar ou ajudar</a>
+            <a href="./05-entrar.html" class="btn btn-secondary btn-lg">Sou um abrigo</a>
+          </div>
+        </div>
+
+        <div class="hero-photo-wrap">
+          <img src="./assets/pet-dog-1.jpg" alt="Cachorro caramelo usando lenço teal sorrindo no gramado" />
+          <div class="hero-float-card">
+            <div>
+              <div style="font-weight: 700; color: var(--ink); font-size: 0.9375rem;">Thor espera por um lar em Campinas</div>
+              <div style="font-size: 0.8125rem; color: var(--muted);">Abrigo Patas do Bem — precisa de adotantes e ração</div>
+            </div>
+            <span class="badge badge-primary">Cão • Médio</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Como funciona em 3 passos -->
+    <section id="como-funciona" class="section section-alt">
+      <div class="container">
+        <div style="max-width: 640px; margin-bottom: 28px;">
+          <h2>Como funciona em 3 passos</h2>
+          <p style="margin-top: 8px;">Conexão direta com triagem simples, sem expor seu telefone antes da hora.</p>
+        </div>
+
+        <div class="grid grid-1 grid-md-3">
+          <article class="card card-pad">
+            <div class="step-num">1</div>
+            <h3>Abrigo publica animais e necessidades</h3>
+            <p style="margin-top: 8px; font-size: 0.9375rem;">
+              A ONG cadastra cães e gatos e marca o que precisa no momento: adotantes, lar temporário, voluntários ou doações.
+            </p>
+          </article>
+
+          <article class="card card-pad">
+            <div class="step-num teal">2</div>
+            <h3>Pessoa mostra o que busca e oferece</h3>
+            <p style="margin-top: 8px; font-size: 0.9375rem;">
+              Quem quer ajudar preenche um perfil reutilizável informando espécie desejada, porte e como deseja contribuir.
+            </p>
+          </article>
+
+          <article class="card card-pad">
+            <div class="step-num">3</div>
+            <h3>Contato só abre após aceite do abrigo</h3>
+            <p style="margin-top: 8px; font-size: 0.9375rem;">
+              Você clica em "Tenho interesse" (18+), o abrigo analisa a compatibilidade e só então os contatos ficam visíveis.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Cards de animais em destaque -->
+    <section class="section">
+      <div class="container">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 24px;">
+          <div>
+            <h2>Animais em destaque</h2>
+            <p style="margin-top: 6px;">Prontos para adoção responsável em abrigos parceiros.</p>
+          </div>
+          <a href="./02-animais.html" class="btn btn-outline btn-sm">Ver todos os animais</a>
+        </div>
+
+        <div class="grid grid-1 grid-md-3">
+          <article class="card">
+            <div class="pet-media">
+              <img src="./assets/pet-dog-1.jpg" alt="Thor, cachorro de porte médio com lenço teal" />
+              <div class="pet-media-badges">
+                <span class="badge badge-neutral">Cão</span>
+                <span class="badge badge-teal">Médio</span>
+              </div>
+            </div>
+            <div class="card-pad">
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <h3>Thor</h3>
+                <span style="font-size: 0.8125rem; color: var(--muted);">2 anos</span>
+              </div>
+              <p style="font-size: 0.875rem; color: var(--muted); margin-top: 4px;">Campinas • Cambuí</p>
+              <p style="font-size: 0.875rem; font-weight: 600; color: var(--ink); margin-top: 10px;">Abrigo Patas do Bem</p>
+              <a href="./03-animal-ficha.html" class="btn btn-primary btn-block" style="margin-top: 14px;">Ver ficha</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="pet-media">
+              <img src="./assets/pet-cat-1.jpg" alt="Mingau, gato preto e branco descansando na almofada" />
+              <div class="pet-media-badges">
+                <span class="badge badge-neutral">Gato</span>
+                <span class="badge badge-teal">Pequeno</span>
+              </div>
+            </div>
+            <div class="card-pad">
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <h3>Mingau</h3>
+                <span style="font-size: 0.8125rem; color: var(--muted);">1 ano</span>
+              </div>
+              <p style="font-size: 0.875rem; color: var(--muted); margin-top: 4px;">São Paulo • Vila Mariana</p>
+              <p style="font-size: 0.875rem; font-weight: 600; color: var(--ink); margin-top: 10px;">Projeto Bigodes</p>
+              <a href="./03-animal-ficha.html" class="btn btn-primary btn-block" style="margin-top: 14px;">Ver ficha</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="pet-media">
+              <img src="./assets/pet-cat-2.jpg" alt="Luna, filhote de gata tigrada laranja em uma cestinha" />
+              <div class="pet-media-badges">
+                <span class="badge badge-neutral">Gato</span>
+                <span class="badge badge-teal">Pequeno</span>
+              </div>
+            </div>
+            <div class="card-pad">
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <h3>Luna</h3>
+                <span style="font-size: 0.8125rem; color: var(--muted);">4 meses</span>
+              </div>
+              <p style="font-size: 0.875rem; color: var(--muted); margin-top: 4px;">Belo Horizonte • Savassi</p>
+              <p style="font-size: 0.875rem; font-weight: 600; color: var(--ink); margin-top: 10px;">Lar Amigo BH</p>
+              <a href="./03-animal-ficha.html" class="btn btn-primary btn-block" style="margin-top: 14px;">Ver ficha</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Banner discreto -->
+        <div class="notice notice-teal" style="margin-top: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+          <div style="display: flex; gap: 12px; align-items: center;">
+            <svg class="icon" style="color: var(--secondary-hover);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <div>
+              <strong>Adoção 100% gratuita e segura</strong>
+              <span style="display: block; color: var(--body);">Nenhuma ONG parceira cobra taxa de adoção ou frete antecipado.</span>
+            </div>
+          </div>
+          <a href="./06-abrigos.html" class="btn btn-outline btn-sm">Conhecer abrigos</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">Adoção Pets</div>
+          <p style="font-size: 0.875rem; color: #CFC9E2; max-width: 360px;">
+            Rede social gratuita que conecta o que os abrigos precisam ao que pessoas dispostas a adotar ou ajudar oferecem.
+          </p>
+        </div>
+        <div>
+          <div class="footer-title">Navegação</div>
+          <ul class="footer-links">
+            <li><a href="./02-animais.html">Animais para adoção</a></li>
+            <li><a href="./06-abrigos.html">Abrigos e necessidades</a></li>
+            <li><a href="./05-entrar.html">Entrar ou criar conta</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">Segurança e Transparência</div>
+          <ul class="footer-links">
+            <li>Adoção sempre gratuita (proibida venda)</li>
+            <li>Nunca pague "taxa de frete" antecipada</li>
+            <li>Endereço completo de abrigos não é exposto</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Projeto SocialPet — Thiago &amp; Elisama</span>
+        <span>Privacidade: exibimos dados de contato somente após aceite mútuo.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

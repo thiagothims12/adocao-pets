@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mariana Oliveira — Perfil da Pessoa — Adoção Pets</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .avatar-lg {
+      width: 72px;
+      height: 72px;
+      border-radius: 9999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./01-inicio.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+            <circle cx="12" cy="14.5" r="2.2" />
+          </svg>
+        </span>
+        <span>Adoção Pets</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="./02-animais.html">Animais</a>
+        <a href="./06-abrigos.html">Abrigos</a>
+        <a href="./09-conexoes.html">Conexões</a>
+      </nav>
+      <div class="header-actions">
+        <a href="./08-painel.html" class="btn btn-outline btn-sm">Meu Painel</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" aria-label="Abrir menu">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container" style="max-width: 920px;">
+      <!-- Cabeçalho do perfil -->
+      <section class="card card-pad" style="margin-bottom: 20px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px;">
+          <div class="avatar-lg" aria-hidden="true">MO</div>
+          <div style="flex: 1; min-width: 220px;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+              <h1>Mariana Oliveira</h1>
+              <span class="badge badge-teal">Perfil de Pessoa (18+)</span>
+            </div>
+            <p style="font-size: 0.9375rem; color: var(--muted); margin-top: 4px;">Campinas — SP</p>
+            <p style="margin-top: 10px;">
+              Moro em apartamento telado, trabalho em modelo híbrido e quero adotar um cão dócil ou apoiar abrigos da região nos fins de semana.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dois blocos lado a lado no desktop, empilhados no celular -->
+      <div class="grid grid-1 grid-md-2">
+        <section class="card card-pad">
+          <span class="badge badge-primary">Preferências</span>
+          <h2 style="margin-top: 10px;">O que busca</h2>
+          <p style="font-size: 0.9375rem; margin-top: 6px;">Perfil de animal compatível com sua rotina:</p>
+          <div class="tag-list">
+            <span class="badge badge-neutral">Espécie: Cão</span>
+            <span class="badge badge-neutral">Porte: Pequeno ou Médio</span>
+            <span class="badge badge-neutral">Adaptado a apartamento</span>
+            <span class="badge badge-neutral">Sociável com visitas</span>
+          </div>
+        </section>
+
+        <section class="card card-pad">
+          <span class="badge badge-teal">Disponibilidade</span>
+          <h2 style="margin-top: 10px;">Como quer ajudar</h2>
+          <p style="font-size: 0.9375rem; margin-top: 6px;">Formas pelas quais pode contribuir com abrigos:</p>
+          <div class="tag-list">
+            <span class="badge badge-teal">Adotar</span>
+            <span class="badge badge-teal">Lar temporário</span>
+            <span class="badge badge-primary">Voluntariado (fins de semana)</span>
+            <span class="badge badge-neutral">Doação de itens (ração)</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Aviso discreto de privacidade -->
+      <div class="notice notice-teal" style="margin-top: 20px;">
+        <svg class="icon" style="color: var(--secondary-hover);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+        <div>
+          <strong>Privacidade protegida:</strong> E-mail e telefone não ficam públicos neste perfil. Seus dados de contato só aparecem para o abrigo após você enviar interesse e o abrigo aceitar a conexão.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top: 0; padding-top: 0; border-top: none;">
+        <span>Adoção Pets — Mínimo de dados pessoais (LGPD)</span>
+        <span>Contato protegido até aceite mútuo.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
