@@ -4,14 +4,14 @@
 
 | Tela / Rota | Responsável | Mockup (`docs/mockups/`) | Status | Prévia / Observações |
 | --- | --- | --- | --- | --- |
-| Início (`/`) | Thiago | Pendente | Planejada | Aguardando mockup no Stitch |
-| Cadastro e Login (`/entrar`) | Elisama | Pendente | Planejada | Aguardando mockup no Stitch |
-| Lista de Abrigos (`/abrigos`) | Elisama | Pendente | Planejada | Filtro por cidade |
-| Perfil do Abrigo (`/abrigos/[id]`) | Elisama | Pendente | Planejada | Bairro/cidade + necessidades + animais |
-| Lista de Animais (`/animais`) | Thiago | Pendente | Planejada | Filtros por cidade, espécie e porte |
-| Ficha do Animal (`/animais/[id]`) | Thiago | Pendente | Planejada | Galeria + tags + botão Tenho interesse |
-| Perfil da Pessoa (`/pessoas/[id]`) | Thiago | Pendente | Planejada | O que busca e o que oferece |
-| Meu Painel (`/painel`) | Elisama | Pendente | Planejada | Editar perfil e cadastrar animal (até 2 MB) |
-| Conexões (`/conexoes`) | Thiago & Elisama | Pendente | Planejada | Envio 18+ e aceite com liberação de contato |
-| Sugestões (em `/conexoes`) | Elisama | Pendente | Planejada | Meta MVP: esqueleto |
-| Sobre (`/sobre`) | Thiago | Pendente | Planejada | Como funciona, regras e alerta de golpes |
+| Início (`/`) | Thiago | Aprovado (`01-inicio-*`) | Esqueleto (`#12`) | Rota navegável criada; conteúdo completo no `#24` |
+| Cadastro e Login (`/entrar`) | Elisama | Aprovado (`05-entrar-*`) | Esqueleto (`#12`) | Rota navegável criada; conteúdo completo no `#16` |
+| Lista de Abrigos (`/abrigos`) | Elisama | Aprovado (`06-abrigos-*`) | Esqueleto (`#12`) | Rota navegável criada; conteúdo completo no `#17` |
+| Perfil do Abrigo (`/abrigos/[id]`) | Elisama | Aprovado (`07-abrigo-perfil-*`) | Esqueleto (`#12`) | Rota navegável criada; conteúdo completo no `#17` |
+| Lista de Animais (`/animais`) | Thiago | Aprovado (`02-animais-*`) | Esqueleto (`#12`) | Rota navegável criada; conteúdo completo no `#20` |
+| Ficha do Animal (`/animais/[id]`) | Thiago | Aprovado (`03-animal-ficha-*`) | Esqueleto (`#12`) | Rota navegável criada; conteúdo completo no `#20` |
+| Perfil da Pessoa (`/pessoas/[id]`) | Thiago | Aprovado (`04-pessoa-perfil-*`) | Esqueleto (`#12`) | Rota navegável criada; conteúdo completo no `#18` |
+| Meu Painel (`/painel`) | Elisama | Aprovado (`08-painel-*`) | Esqueleto (`#12`) | Rota navegável criada; conteúdo completo no `#19` |
+| Conexões (`/conexoes`) | Thiago & Elisama | Aprovado (`09-conexoes-*`) | Esqueleto (`#12`) | Rota navegável criada; envio `#21` e aceite `#22` |
+| Sugestões (em `/conexoes`) | Elisama | Aprovado (`09-conexoes-*`) | Esqueleto (`#12`) | Meta MVP: esqueleto no `#23` |
+| Sobre (`/sobre`) | Thiago | Base `01-inicio-*` / `DESIGN.md` | Esqueleto (`#12`) | Rota navegável criada; conteúdo completo no `#24` |
