@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #FFFDF7;
+  --bg-alt: #FFF4E8;
+  --card: #FFFFFF;
+  --ink: #1F1A38;
+  --body: #474066;
+  --muted: #6E678A;
+  --border: #E8E1D9;
+  --primary: #FF6B4A;
+  --primary-hover: #E64B2B;
+  --secondary: #15B8A6;
+  --secondary-hover: #0F9183;
+  --secondary-soft: #E6FAF7;
+  --warning: #FFD23F;
+  --danger: #DC2626;
+}
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fredoka), ui-rounded, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--body);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--ink);
+}
