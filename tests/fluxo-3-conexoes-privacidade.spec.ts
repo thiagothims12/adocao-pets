@@ -56,6 +56,6 @@ test.describe('Fluxo 3 — Interesse com 18+ e proteção de privacidade em /con
     await expect(
       page.getByRole('heading', { name: /Entre para acompanhar suas conexões com privacidade/i })
     ).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Entrar ou criar conta' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Entrar ou criar conta' }).first()).toBeVisible();
   });
 });
