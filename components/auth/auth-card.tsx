@@ -25,7 +25,7 @@ import {
   type AccountType,
 } from '@/lib/supabase/browser';
 
-type AuthMode = 'login' | 'signup';
+type AuthMode = 'login' | 'signup' | 'forgot' | 'reset';
 
 interface ConnectedAccount {
   email: string;
@@ -43,10 +43,16 @@ const BRAZIL_STATES = [
 export function AuthCard() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const modoParam = searchParams.get('modo');
+  const tabParam = searchParams.get('tab');
   const initialMode: AuthMode =
-    searchParams.get('modo') === 'entrar' || searchParams.get('tab') === 'entrar'
-      ? 'login'
-      : 'signup';
+    modoParam === 'redefinir'
+      ? 'reset'
+      : modoParam === 'esqueci'
+        ? 'forgot'
+        : modoParam === 'entrar' || tabParam === 'entrar'
+          ? 'login'
+          : 'signup';
 
   const [mode, setMode] = useState<AuthMode>(initialMode);
   const [accountType, setAccountType] = useState<AccountType>('seeker');
@@ -55,27 +61,37 @@ export function AuthCard() {
   const [city, setCity] = useState('');
   const [uf, setUf] = useState('SP');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
-  const [checkingSession, setCheckingSession] = useState(true);
+  const configured = isSupabaseConfigured();
+
+  const [checkingSession, setCheckingSession] = useState(configured);
   const [connectedAccount, setConnectedAccount] = useState<ConnectedAccount | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [infoMessage, setInfoMessage] = useState<string | null>(null);
 
-  const configured = isSupabaseConfigured();
-
   useEffect(() => {
     let active = true;
+    const supabase = getSupabaseBrowserClient();
+
+    if (!supabase) {
+      return;
+    }
+
+    const { data: authListener } = supabase.auth.onAuthStateChange((event) => {
+      if (!active) return;
+      if (event === 'PASSWORD_RECOVERY') {
+        setMode('reset');
+        setErrorMessage(null);
+        setInfoMessage('Link validado! Digite abaixo sua nova senha de acesso.');
+      }
+    });
 
     async function checkCurrentSession() {
-      const supabase = getSupabaseBrowserClient();
-      if (!supabase) {
-        if (active) setCheckingSession(false);
-        return;
-      }
-
+      if (!supabase) return;
       try {
         const { data } = await supabase.auth.getUser();
         if (!active) return;
@@ -129,6 +145,7 @@ export function AuthCard() {
     void checkCurrentSession();
     return () => {
       active = false;
+      authListener.subscription.unsubscribe();
     };
   }, []);
 
@@ -136,6 +153,7 @@ export function AuthCard() {
     setMode(nextMode);
     setErrorMessage(null);
     setInfoMessage(null);
+    setConfirmPassword('');
   }
 
   async function handleSignOut() {
@@ -169,13 +187,18 @@ export function AuthCard() {
     }
 
     const cleanEmail = email.trim().toLowerCase();
-    if (!cleanEmail || !cleanEmail.includes('@')) {
+    if (mode !== 'reset' && (!cleanEmail || !cleanEmail.includes('@'))) {
       setErrorMessage('Informe um endereço de e-mail válido.');
       return;
     }
 
-    if (password.length < 6) {
+    if (mode !== 'forgot' && password.length < 6) {
       setErrorMessage('A senha deve ter pelo menos 6 caracteres.');
+      return;
+    }
+
+    if (mode === 'reset' && password !== confirmPassword) {
+      setErrorMessage('As duas senhas digitadas não conferem.');
       return;
     }
 
@@ -193,6 +216,57 @@ export function AuthCard() {
     setSubmitting(true);
 
     try {
+      if (mode === 'forgot') {
+        const redirectTo =
+          typeof window !== 'undefined'
+            ? `${window.location.origin}/entrar?modo=redefinir`
+            : undefined;
+
+        const { error } = await supabase.auth.resetPasswordForEmail(cleanEmail, {
+          ...(redirectTo ? { redirectTo } : {}),
+        });
+
+        if (error) {
+          setErrorMessage(translateAuthError(error.message));
+          return;
+        }
+
+        setPassword('');
+        setConfirmPassword('');
+        setInfoMessage(
+          'Se este e-mail estiver cadastrado, enviamos um link para redefinir sua senha. Confira a caixa de entrada e a pasta de spam.'
+        );
+        return;
+      }
+
+      if (mode === 'reset') {
+        const { data: userData } = await supabase.auth.getUser();
+        if (!userData.user) {
+          setErrorMessage(
+            'Este link de redefinição expirou ou é inválido. Solicite um novo link em "Esqueci minha senha".'
+          );
+          return;
+        }
+
+        const { error } = await supabase.auth.updateUser({ password });
+        if (error) {
+          const msg = error.message.toLowerCase();
+          if (msg.includes('different from the old password')) {
+            setErrorMessage('Escolha uma nova senha diferente da senha atual.');
+          } else {
+            setErrorMessage(translateAuthError(error.message));
+          }
+          return;
+        }
+
+        await ensureUserProfile(supabase, userData.user);
+        setPassword('');
+        setConfirmPassword('');
+        router.push('/painel');
+        router.refresh();
+        return;
+      }
+
       if (mode === 'login') {
         const { data, error } = await supabase.auth.signInWithPassword({
           email: cleanEmail,
@@ -282,7 +356,7 @@ export function AuthCard() {
     );
   }
 
-  if (connectedAccount) {
+  if (connectedAccount && mode !== 'reset') {
     return (
       <Card className="mx-auto w-full max-w-[560px]">
         <CardContent className="space-y-6 p-6 sm:p-8">
@@ -353,45 +427,55 @@ export function AuthCard() {
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="font-display text-2xl font-bold text-[#1F1A38] sm:text-[1.75rem]">
-              Entrar ou criar conta
+              {mode === 'forgot'
+                ? 'Recuperar senha'
+                : mode === 'reset'
+                  ? 'Criar nova senha'
+                  : 'Entrar ou criar conta'}
             </h1>
             <p className="mt-1 text-sm text-[#6E678A]">
-              Escolha seu perfil para adotar, ajudar ou gerenciar animais.
+              {mode === 'forgot'
+                ? 'Informe o e-mail cadastrado para receber o link de redefinição.'
+                : mode === 'reset'
+                  ? 'Digite e confirme a sua nova senha de acesso.'
+                  : 'Escolha seu perfil para adotar, ajudar ou gerenciar animais.'}
             </p>
           </div>
 
-          <div
-            role="tablist"
-            aria-label="Alternar entre entrar e criar conta"
-            className="inline-flex self-start rounded-xl border border-[#E8E1D9] bg-[#FFF4E8] p-1"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'login'}
-              onClick={() => switchMode('login')}
-              className={`min-h-[38px] cursor-pointer rounded-lg px-4 text-sm font-semibold transition-colors ${
-                mode === 'login'
-                  ? 'bg-white text-[#1F1A38] shadow-xs'
-                  : 'text-[#6E678A] hover:text-[#1F1A38]'
-              }`}
+          {(mode === 'login' || mode === 'signup') && (
+            <div
+              role="tablist"
+              aria-label="Alternar entre entrar e criar conta"
+              className="inline-flex self-start rounded-xl border border-[#E8E1D9] bg-[#FFF4E8] p-1"
             >
-              Entrar
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'signup'}
-              onClick={() => switchMode('signup')}
-              className={`min-h-[38px] cursor-pointer rounded-lg px-4 text-sm font-semibold transition-colors ${
-                mode === 'signup'
-                  ? 'bg-white text-[#1F1A38] shadow-xs'
-                  : 'text-[#6E678A] hover:text-[#1F1A38]'
-              }`}
-            >
-              Criar conta
-            </button>
-          </div>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mode === 'login'}
+                onClick={() => switchMode('login')}
+                className={`min-h-[38px] cursor-pointer rounded-lg px-4 text-sm font-semibold transition-colors ${
+                  mode === 'login'
+                    ? 'bg-white text-[#1F1A38] shadow-xs'
+                    : 'text-[#6E678A] hover:text-[#1F1A38]'
+                }`}
+              >
+                Entrar
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mode === 'signup'}
+                onClick={() => switchMode('signup')}
+                className={`min-h-[38px] cursor-pointer rounded-lg px-4 text-sm font-semibold transition-colors ${
+                  mode === 'signup'
+                    ? 'bg-white text-[#1F1A38] shadow-xs'
+                    : 'text-[#6E678A] hover:text-[#1F1A38]'
+                }`}
+              >
+                Criar conta
+              </button>
+            </div>
+          )}
         </div>
 
         {!configured && (
@@ -507,28 +591,30 @@ export function AuthCard() {
             </div>
           )}
 
-          <div className="space-y-1.5">
-            <label htmlFor="auth-email" className="block text-sm font-semibold text-[#1F1A38]">
-              E-mail
-            </label>
-            <input
-              id="auth-email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="voce@exemplo.com"
-              className="min-h-[44px] w-full rounded-xl border border-[#E8E1D9] bg-white px-3.5 py-2.5 text-sm text-[#1F1A38] placeholder:text-[#6E678A]/70 focus:border-[#FF6B4A] focus:outline-none focus:ring-2 focus:ring-[#FF6B4A]/20"
-            />
-            {mode === 'signup' && (
-              <p className="flex items-center gap-1.5 text-xs text-[#6E678A]">
-                <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#15B8A6]" aria-hidden="true" />
-                Seu e-mail não fica visível publicamente. Só é liberado após aceite do abrigo.
-              </p>
-            )}
-          </div>
+          {mode !== 'reset' && (
+            <div className="space-y-1.5">
+              <label htmlFor="auth-email" className="block text-sm font-semibold text-[#1F1A38]">
+                E-mail
+              </label>
+              <input
+                id="auth-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="voce@exemplo.com"
+                className="min-h-[44px] w-full rounded-xl border border-[#E8E1D9] bg-white px-3.5 py-2.5 text-sm text-[#1F1A38] placeholder:text-[#6E678A]/70 focus:border-[#FF6B4A] focus:outline-none focus:ring-2 focus:ring-[#FF6B4A]/20"
+              />
+              {mode === 'signup' && (
+                <p className="flex items-center gap-1.5 text-xs text-[#6E678A]">
+                  <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#15B8A6]" aria-hidden="true" />
+                  Seu e-mail não fica visível publicamente. Só é liberado após aceite do abrigo.
+                </p>
+              )}
+            </div>
+          )}
 
           {mode === 'signup' && (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -570,37 +656,77 @@ export function AuthCard() {
             </div>
           )}
 
-          <div className="space-y-1.5">
-            <label htmlFor="auth-password" className="block text-sm font-semibold text-[#1F1A38]">
-              Senha
-            </label>
-            <div className="relative">
+          {mode !== 'forgot' && (
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <label htmlFor="auth-password" className="block text-sm font-semibold text-[#1F1A38]">
+                  {mode === 'reset' ? 'Nova senha' : 'Senha'}
+                </label>
+                {mode === 'login' && (
+                  <button
+                    type="button"
+                    onClick={() => switchMode('forgot')}
+                    className="cursor-pointer py-1 text-xs font-semibold text-[#FF6B4A] underline-offset-2 hover:underline"
+                  >
+                    Esqueci minha senha
+                  </button>
+                )}
+              </div>
+              <div className="relative">
+                <input
+                  id="auth-password"
+                  name="password"
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete={
+                    mode === 'signup' || mode === 'reset' ? 'new-password' : 'current-password'
+                  }
+                  required
+                  minLength={6}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder={
+                    mode === 'signup' || mode === 'reset' ? 'Mínimo de 6 caracteres' : 'Sua senha'
+                  }
+                  className="min-h-[44px] w-full rounded-xl border border-[#E8E1D9] bg-white py-2.5 pr-11 pl-3.5 text-sm text-[#1F1A38] placeholder:text-[#6E678A]/70 focus:border-[#FF6B4A] focus:outline-none focus:ring-2 focus:ring-[#FF6B4A]/20"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
+                  className="absolute top-1/2 right-2 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-[#6E678A] hover:bg-[#FFF4E8] hover:text-[#1F1A38]"
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Eye className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {mode === 'reset' && (
+            <div className="space-y-1.5">
+              <label
+                htmlFor="auth-confirm-password"
+                className="block text-sm font-semibold text-[#1F1A38]"
+              >
+                Confirmar nova senha
+              </label>
               <input
-                id="auth-password"
-                name="password"
+                id="auth-confirm-password"
+                name="confirmPassword"
                 type={showPassword ? 'text' : 'password'}
-                autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+                autoComplete="new-password"
                 required
                 minLength={6}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder={mode === 'signup' ? 'Mínimo de 6 caracteres' : 'Sua senha'}
-                className="min-h-[44px] w-full rounded-xl border border-[#E8E1D9] bg-white py-2.5 pr-11 pl-3.5 text-sm text-[#1F1A38] placeholder:text-[#6E678A]/70 focus:border-[#FF6B4A] focus:outline-none focus:ring-2 focus:ring-[#FF6B4A]/20"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="Repita a nova senha"
+                className="min-h-[44px] w-full rounded-xl border border-[#E8E1D9] bg-white px-3.5 py-2.5 text-sm text-[#1F1A38] placeholder:text-[#6E678A]/70 focus:border-[#FF6B4A] focus:outline-none focus:ring-2 focus:ring-[#FF6B4A]/20"
               />
-              <button
-                type="button"
-                onClick={() => setShowPassword((prev) => !prev)}
-                aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
-                className="absolute top-1/2 right-2 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-[#6E678A] hover:bg-[#FFF4E8] hover:text-[#1F1A38]"
-              >
-                {showPassword ? (
-                  <EyeOff className="h-4 w-4" aria-hidden="true" />
-                ) : (
-                  <Eye className="h-4 w-4" aria-hidden="true" />
-                )}
-              </button>
             </div>
-          </div>
+          )}
 
           <Button
             type="submit"
@@ -612,10 +738,20 @@ export function AuthCard() {
             {submitting ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                {mode === 'signup' ? 'Criando sua conta...' : 'Entrando...'}
+                {mode === 'signup'
+                  ? 'Criando sua conta...'
+                  : mode === 'forgot'
+                    ? 'Enviando link...'
+                    : mode === 'reset'
+                      ? 'Salvando nova senha...'
+                      : 'Entrando...'}
               </>
             ) : mode === 'signup' ? (
               'Criar conta gratuita'
+            ) : mode === 'forgot' ? (
+              'Enviar link de redefinição'
+            ) : mode === 'reset' ? (
+              'Salvar nova senha'
             ) : (
               'Entrar na minha conta'
             )}
@@ -631,6 +767,17 @@ export function AuthCard() {
                   className="cursor-pointer font-semibold text-[#FF6B4A] underline-offset-2 hover:underline"
                 >
                   Acesse a aba Entrar
+                </button>
+              </>
+            ) : mode === 'forgot' || mode === 'reset' ? (
+              <>
+                Lembrou sua senha?{' '}
+                <button
+                  type="button"
+                  onClick={() => switchMode('login')}
+                  className="cursor-pointer font-semibold text-[#FF6B4A] underline-offset-2 hover:underline"
+                >
+                  Voltar para Entrar
                 </button>
               </>
             ) : (
