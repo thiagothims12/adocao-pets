@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ShieldCheck } from 'lucide-react';
+import { AdoptMePopup } from '@/components/home/adopt-me-popup';
 import {
   FeaturedAnimals,
   FeaturedAnimalsSkeleton,
@@ -173,6 +174,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <AdoptMePopup />
     </div>
   );
 }
