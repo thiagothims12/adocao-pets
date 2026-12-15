@@ -109,6 +109,8 @@ const PITCH_SLIDES: PitchSlide[] = [
     bullets: [
       'Adoção 100% gratuita travada no banco de dados (is_free = true) e confirmação obrigatória de 18+ anos.',
       'Privacidade protegida por Row Level Security (RLS): endereço completo do abrigo nunca aparece e contatos só abrem após o aceite.',
+      'Painel completo (/painel) com edição de perfil, upload de até 3 fotos (≤ 2 MB) e recuperação de senha em /entrar.',
+      'Identidade própria acolhedora (logo, favicon e abertura 3D) + Espaço Pet (/diversao) com Quiz Verdade ou Mito sobre adoção consciente.',
     ],
   },
   {
@@ -118,16 +120,19 @@ const PITCH_SLIDES: PitchSlide[] = [
     speaker: 'Elisama & Thiago',
     duration: '~2m00s',
     bullets: [
-      '1. Início (/): proposta clara e entradas diretas para "Quero adotar ou ajudar" e "Sou um abrigo".',
-      '2. Catálogo (/animais) e Ficha (/animais/[id]): filtros por cidade, espécie e porte, galeria e necessidades do abrigo responsável.',
-      '3. Perfil da Pessoa (/pessoas/[id]) e Abrigos (/abrigos): o que cada lado busca e oferece, sem expor dados de contato.',
-      '4. Conexões (/conexoes): envio com confirmação 18+ e proteção por RLS até o aceite do abrigo.',
+      '1. Início (/): abertura com logo 3D, proposta clara e entradas diretas para "Quero adotar ou ajudar" e "Sou um abrigo".',
+      '2. Catálogo (/animais) e Ficha (/animais/[id]): filtros reais no Supabase (5 abrigos e 20+ animais), galeria, tags e necessidades do abrigo.',
+      '3. Abrigos (/abrigos/[id]) e Pessoas (/pessoas/[id]): o que cada lado busca e oferece, preservando endereço e contatos privados.',
+      '4. Conta e Painel (/entrar e /painel): cadastro Pessoa/Abrigo, recuperação de senha, edição de perfil e upload de fotos até 2 MB.',
+      '5. Conexões (/conexoes) e Espaço Pet (/diversao): envio 18+, aceite pelo abrigo liberando contato via RLS, sugestões e quiz educativo.',
     ],
     demoLinks: [
       { label: 'Abrir Início (/)', href: '/' },
       { label: 'Explorar Animais (/animais)', href: '/animais' },
       { label: 'Ver Abrigos (/abrigos)', href: '/abrigos' },
+      { label: 'Entrar e Painel (/entrar)', href: '/entrar' },
       { label: 'Fluxo de Conexões (/conexoes)', href: '/conexoes' },
+      { label: 'Espaço Pet (/diversao)', href: '/diversao' },
     ],
   },
   {
@@ -168,9 +173,9 @@ const PITCH_SLIDES: PitchSlide[] = [
     speaker: 'Thiago',
     duration: '~45s',
     bullets: [
-      'Mês 1: migração para Vercel Pro e domínio próprio, publicação de Termos de Uso, Política de Privacidade (LGPD) e fluxo de moderação.',
-      'Mês 2: página de apoiadores, feed de Histórias reais pós-adoção e agenda de Eventos patrocinados com mapa.',
-      'Mês 3: onboarding assistido de abrigos regionais, sugestões de compatibilidade e relatórios de impacto para marcas parceiras.',
+      'Mês 1 (Base comercial e confiança): migração para Vercel Pro e domínio próprio, Termos de Uso, Política de Privacidade (LGPD) e fluxo de moderação.',
+      'Mês 2 (Comunidade e provas sociais): página de marcas apoiadoras, feed de Histórias reais pós-adoção e agenda de Eventos patrocinados com mapa.',
+      'Mês 3 (Match inteligente e escala regional): evoluir as Sugestões de /conexoes com compatibilidade automática por cidade/perfil e relatórios de impacto.',
     ],
   },
 ];

@@ -2,7 +2,7 @@
 
 > **Apresentação:** Sexta-feira, **18/12/2026** (dupla **Thiago** e **Elisama**)
 > **Duração alvo:** **5 a 10 minutos** (planejado para **~7m30s**, incluindo **~2m** de demonstração ao vivo + abertura com os dois vídeos de avatar de IA).
-> **Versão interativa no site:** `/pitch` (disponível também em `https://adocao-pets-olive.vercel.app/pitch` após merge).
+> **Versão interativa no site:** `/pitch` (publicado em `https://adocao-pets-olive.vercel.app/pitch`).
 > **Regra de integridade:** todo número citado abaixo possui fonte verificada com link; nada fora do MVP funcionando entra na demonstração.
 
 ---
@@ -37,15 +37,18 @@
 - **Provas técnicas já no ar:**
   - Adoção 100% gratuita travada no banco (`is_free = true`) e confirmação `18+`.
   - Privacidade garantida por **RLS** no Supabase: endereço completo do abrigo não é exposto e contatos só abrem quando o abrigo aceita.
+  - Cadastro completo com escolha obrigatória **Pessoa vs. Abrigo**, recuperação de senha (`/entrar`) e **Meu Painel (`/painel`)** com upload de até 3 fotos ≤ 2 MB.
+  - Identidade visual própria (logo, favicon e abertura 3D) e **Espaço Pet (`/diversao`)** com Quiz *"Verdade ou Mito?"* e construtor lúdico para educar futuros adotantes antes da conexão.
 
 ### Slide 5 — Demonstração ao vivo *(~2m00s · Elisama & Thiago)*
 - **Pergunta que responde:** *Como funciona, ao vivo, no site publicado?*
-- **Roteiro exato da demo (apenas fluxos funcionando no MVP):**
-  1. Abrir **`/`** em `https://adocao-pets-olive.vercel.app/` — mostrar a proposta em segundos e os CTAs **"Quero adotar ou ajudar"** e **"Sou um abrigo"**.
-  2. Abrir **`/animais`** — filtrar por cidade, espécie ou porte e abrir a ficha de um animal (**`/animais/[id]`**) com galeria, tags, necessidades do abrigo responsável e botão **"Tenho interesse"**.
-  3. Abrir **`/abrigos`** e **`/abrigos/[id]`** — mostrar o que o abrigo precisa hoje sem expor endereço completo.
-  4. Abrir **`/pessoas/[id]`** — mostrar o perfil reutilizável (o que busca e o que oferece) sem e-mail/telefone público.
-  5. Abrir **`/conexoes`** — demonstrar envio com confirmação **18+** e liberação de contato protegida por **RLS** apenas após aceite do abrigo.
+- **Roteiro exato da demo (MVP completo no ar com banco Supabase real):**
+  1. Abrir **`/`** em `https://adocao-pets-olive.vercel.app/` — mostrar a abertura 3D do logo, a proposta e os CTAs **"Quero adotar ou ajudar"** e **"Sou um abrigo"**.
+  2. Abrir **`/animais`** e **`/animais/[id]`** — filtrar os animais reais do banco (5 abrigos + 20 animais semeados) e abrir a ficha com galeria, tags de saúde e necessidades do abrigo.
+  3. Abrir **`/abrigos`**, **`/abrigos/[id]`** e **`/pessoas/[id]`** — mostrar perfis estruturados dos dois lados preservando endereço e contatos privados.
+  4. Mostrar **`/entrar`** e **`/painel`** — cadastro/login (com recuperação de senha), edição de perfil e publicação de animal com foto leve (≤ 2 MB).
+  5. Abrir **`/conexoes`** — demonstrar envio com trava **18+**, aceite/recusa pelo abrigo liberando contato via **RLS** e a área **"Sugestões para você"**.
+  6. Passagem rápida em **`/diversao`** — mostrar o Quiz *"Verdade ou Mito?"* e o *"Monte o seu Amiguinho dos Sonhos"* com foco educativo.
 
 ### Slide 6 — Como se sustenta *(~45s · Thiago)*
 - **Pergunta que responde:** *De onde vem o dinheiro: patrocínio, eventos, marcas parceiras?*
@@ -65,10 +68,10 @@
 
 ### Slide 8 — Próximos passos *(~45s · Thiago)*
 - **Pergunta que responde:** *O que será feito nos próximos três meses com esse apoio?*
-- **Plano de 90 dias:**
-  - **Mês 1 — Base comercial e confiança:** migração para Vercel Pro + domínio próprio, termos de uso, política de privacidade e fluxo de moderação/denúncia.
+- **Plano de 90 dias (evoluindo sobre o MVP já publicado):**
+  - **Mês 1 — Base comercial e confiança:** migração para Vercel Pro + domínio próprio, termos de uso, política de privacidade (LGPD) e fluxo de moderação/denúncia.
   - **Mês 2 — Comunidade e provas sociais:** página de apoiadores, feed de **Histórias** de adoções concluídas e agenda de **Eventos de adoção** com mapa (OpenStreetMap/Leaflet).
-  - **Mês 3 — Escala regional com ONGs:** onboarding assistido de abrigos locais, sugestões inteligentes de compatibilidade e relatórios de impacto para marcas parceiras.
+  - **Mês 3 — Match inteligente e escala regional:** evoluir a seção de **Sugestões** em `/conexoes` com compatibilidade automática por cidade/perfil, onboarding assistido de abrigos e relatórios de impacto para marcas parceiras.
 
 ---
 

@@ -44,3 +44,26 @@
 4. Guarde os créditos restantes (lembre: são **3 vídeos/mês de até 1 min** no plano grátis!) para gerar a **versão final com a Versão 1 acima** (~55 segundos).
 5. Adicione o texto de abertura na tela ou na legenda: `Apresentação gerada com avatar e voz por IA (baseado em Elisama Alves)`.
 6. Depois de pronto, cole o link do vídeo final no `README.md` do projeto!
+
+---
+
+## Versão 3 — Em 8 Blocos de 10s para Google Flow (Atualizada com Entregas de 15/12)
+
+*(Caso monte os clipes de 10s bloco a bloco no Google Flow em conjunto com o roteiro do Thiago, total de `1m20s`)*
+
+1. **Bloco 1 (0:00 – 0:10) — Abertura e IA**
+   > *"Olá! Este vídeo usa meu avatar e voz gerados por IA. Eu sou a Elisama Alves, cocriadora do Adoção Pets com o Thiago."*
+2. **Bloco 2 (0:10 – 0:20) — Propósito e foco nos abrigos**
+   > *"Queremos tornar a adoção gratuita mais humana e organizada, mostrando o que cada abrigo precisa hoje logo no primeiro acesso."*
+3. **Bloco 3 (0:20 – 0:30) — Cadastro, login e recuperação**
+   > *"Estruturei a entrada em `/entrar` com escolha clara entre Pessoa ou Abrigo, criação automática de perfil e recuperação de senha."*
+4. **Bloco 4 (0:30 – 0:40) — Busca de abrigos e privacidade**
+   > *"Nas telas de abrigos filtramos por cidade e necessidade, mostrando apenas bairro e cidade para proteger o endereço completo."*
+5. **Bloco 5 (0:40 – 0:50) — Meu Painel e upload leve**
+   > *"No Meu Painel, cada abrigo edita suas necessidades, publica animais gratuitamente e envia até três fotos leves de até dois megabytes."*
+6. **Bloco 6 (0:50 – 1:00) — Banco seguro e aceite por RLS**
+   > *"Com regras RLS no Supabase, o e-mail e o WhatsApp só são liberados em Conexões depois que o abrigo aceita o pedido."*
+7. **Bloco 7 (1:00 – 1:10) — Espaço Pet educativo (`/diversao`)**
+   > *"Também criamos o Espaço Pet, com quiz Verdade ou Mito, curiosidades e um joguinho lúdico para incentivar a adoção consciente."*
+8. **Bloco 8 (1:10 – 1:20) — Encerramento**
+   > *"Com tudo testado no computador e no celular, aproximamos protetores e famílias com mais segurança. Obrigada por conhecer o Adoção Pets!"*
