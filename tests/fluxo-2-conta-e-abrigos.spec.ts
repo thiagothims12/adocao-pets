@@ -35,6 +35,13 @@ test.describe('Fluxo 2 — Conta (/entrar), Abrigos (/abrigos) e Meu Painel (/pa
     await expect(loginTab).toHaveAttribute('aria-selected', 'true');
     await expect(page.getByRole('button', { name: 'Entrar na minha conta' })).toBeVisible();
 
+    // Abre recuperação de senha e volta para Entrar
+    await page.getByRole('button', { name: 'Esqueci minha senha' }).click();
+    await expect(page.getByRole('heading', { name: 'Recuperar senha' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Enviar link de redefinição' })).toBeVisible();
+    await page.getByRole('button', { name: 'Voltar para Entrar' }).click();
+    await expect(page.getByRole('button', { name: 'Entrar na minha conta' })).toBeVisible();
+
     const hasHorizontalOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth
     );
