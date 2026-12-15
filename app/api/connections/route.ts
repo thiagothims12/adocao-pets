@@ -344,7 +344,7 @@ export async function POST(request: NextRequest) {
         return NextResponse.json(
           {
             error:
-              'Complete seu perfil de pessoa em /painel antes de enviar uma solicitação de interesse.',
+              'Apenas contas do tipo Pessoa (com perfil salvo em /painel) podem enviar solicitações de interesse.',
           },
           { status: 400 }
         );

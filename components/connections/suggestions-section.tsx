@@ -49,7 +49,7 @@ export function SuggestionsSection() {
               </p>
             </div>
             <Button asChild size="sm" className="w-full">
-              <Link href="/animais">Explorar cães</Link>
+              <Link href="/animais?especie=cachorro">Explorar cães</Link>
             </Button>
           </CardContent>
         </Card>
@@ -72,7 +72,7 @@ export function SuggestionsSection() {
               </p>
             </div>
             <Button asChild size="sm" className="w-full">
-              <Link href="/animais">Explorar gatos</Link>
+              <Link href="/animais?especie=gato">Explorar gatos</Link>
             </Button>
           </CardContent>
         </Card>

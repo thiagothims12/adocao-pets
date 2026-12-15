@@ -453,7 +453,7 @@ export function AuthCard() {
                 role="tab"
                 aria-selected={mode === 'login'}
                 onClick={() => switchMode('login')}
-                className={`min-h-[38px] cursor-pointer rounded-lg px-4 text-sm font-semibold transition-colors ${
+                className={`min-h-[38px] cursor-pointer whitespace-nowrap rounded-lg px-4 text-sm font-semibold transition-colors ${
                   mode === 'login'
                     ? 'bg-white text-[#1F1A38] shadow-xs'
                     : 'text-[#6E678A] hover:text-[#1F1A38]'
@@ -466,7 +466,7 @@ export function AuthCard() {
                 role="tab"
                 aria-selected={mode === 'signup'}
                 onClick={() => switchMode('signup')}
-                className={`min-h-[38px] cursor-pointer rounded-lg px-4 text-sm font-semibold transition-colors ${
+                className={`min-h-[38px] cursor-pointer whitespace-nowrap rounded-lg px-4 text-sm font-semibold transition-colors ${
                   mode === 'signup'
                     ? 'bg-white text-[#1F1A38] shadow-xs'
                     : 'text-[#6E678A] hover:text-[#1F1A38]'
