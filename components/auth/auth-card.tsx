@@ -81,11 +81,21 @@ export function AuthCard() {
         if (!active) return;
 
         if (data.user) {
-          const { data: profile } = await supabase
+          let { data: profile } = await supabase
             .from('profiles')
             .select('full_name, account_type')
             .eq('id', data.user.id)
             .maybeSingle();
+
+          if (!profile) {
+            await ensureUserProfile(supabase, data.user);
+            const refreshed = await supabase
+              .from('profiles')
+              .select('full_name, account_type')
+              .eq('id', data.user.id)
+              .maybeSingle();
+            profile = refreshed.data;
+          }
 
           if (!active) return;
 
@@ -205,11 +215,17 @@ export function AuthCard() {
         return;
       }
 
+      const emailRedirectTo =
+        typeof window !== 'undefined'
+          ? `${window.location.origin}/entrar?modo=entrar`
+          : undefined;
+
       // Fluxo de cadastro (Criar conta)
       const { data, error } = await supabase.auth.signUp({
         email: cleanEmail,
         password,
         options: {
+          ...(emailRedirectTo ? { emailRedirectTo } : {}),
           data: {
             account_type: accountType,
             full_name: fullName.trim(),
