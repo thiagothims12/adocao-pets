@@ -47,3 +47,104 @@ h1, h2, h3, h4 {
   font-family: var(--font-display);
   color: var(--ink);
 }
+
+@keyframes petToastPop {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes petHop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes petStretch {
+  0%, 100% { transform: scaleX(1) scaleY(1); }
+  50% { transform: scaleX(1.06) scaleY(0.94); }
+}
+
+@keyframes petRoll {
+  0% { transform: translateX(0) rotate(0deg); }
+  50% { transform: translateX(8px) rotate(120deg); }
+  100% { transform: translateX(0) rotate(240deg); }
+}
+
+@keyframes petBounce {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-10px); }
+}
+
+@keyframes petFlap {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-18deg); }
+}
+
+@keyframes petFloat {
+  0%, 100% { transform: translateY(0); opacity: 0.9; }
+  50% { transform: translateY(-7px); opacity: 1; }
+}
+
+@keyframes petGentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.pet-toast-enter {
+  animation: petToastPop 220ms ease-out both;
+}
+
+.pet-anim-hop {
+  animation: petHop 650ms ease-in-out infinite;
+}
+
+.pet-anim-stretch {
+  transform-origin: center bottom;
+  animation: petStretch 950ms ease-in-out infinite;
+}
+
+.pet-anim-roll {
+  transform-origin: 94px 52px;
+  animation: petRoll 900ms ease-in-out infinite;
+}
+
+.pet-anim-bounce {
+  animation: petBounce 700ms ease-in-out infinite;
+}
+
+.pet-anim-wag {
+  transform-origin: 27px 42px;
+  animation: petFlap 420ms ease-in-out infinite;
+}
+
+.pet-anim-flap {
+  transform-origin: 54px 42px;
+  animation: petFlap 450ms ease-in-out infinite;
+}
+
+.pet-anim-float {
+  animation: petFloat 900ms ease-in-out infinite;
+}
+
+.pet-anim-gentle {
+  animation: petGentle 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-toast-enter,
+  .pet-anim-hop,
+  .pet-anim-stretch,
+  .pet-anim-roll,
+  .pet-anim-bounce,
+  .pet-anim-wag,
+  .pet-anim-flap,
+  .pet-anim-float,
+  .pet-anim-gentle {
+    animation: none;
+  }
+}

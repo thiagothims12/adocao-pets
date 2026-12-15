@@ -18,6 +18,7 @@ const NAV_ITEMS = [
   { href: '/animais', label: 'Animais' },
   { href: '/abrigos', label: 'Abrigos' },
   { href: '/conexoes', label: 'Conexões' },
+  { href: '/diversao', label: 'Diversão' },
   { href: '/sobre', label: 'Sobre' },
 ] as const;
 
