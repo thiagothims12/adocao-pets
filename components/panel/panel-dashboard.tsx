@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   AlertCircle,
   CheckCircle2,
@@ -124,6 +125,7 @@ function getSafeExtension(file: File): string {
 
 /** Painel autenticado de abrigo ou pessoa (Issue #19, fiel ao mockup 08-painel.html). */
 export function PanelDashboard() {
+  const router = useRouter();
   const configured = isSupabaseConfigured();
 
   const [loading, setLoading] = useState(true);
@@ -377,6 +379,7 @@ export function PanelDashboard() {
     }
 
     setSavingProfile(true);
+    let redirected = false;
     try {
       const { error: profileUpdateError } = await supabase
         .from('profiles')
@@ -408,30 +411,32 @@ export function PanelDashboard() {
       }
 
       if (accountType === 'shelter') {
-        const { error: shelterError } = await supabase
-          .from('shelters')
-          .update({
+        const { error: shelterError } = await supabase.from('shelters').upsert(
+          {
+            profile_id: userId,
             neighborhood: neighborhood.trim(),
             capacity: parsedCapacity,
             needs,
             description: shelterDescription.trim(),
-          })
-          .eq('profile_id', userId);
+          },
+          { onConflict: 'profile_id' }
+        );
 
         if (shelterError) {
           setProfileError('Não foi possível salvar as necessidades e o bairro do abrigo.');
           return;
         }
       } else {
-        const { error: seekerError } = await supabase
-          .from('seekers')
-          .update({
+        const { error: seekerError } = await supabase.from('seekers').upsert(
+          {
+            profile_id: userId,
             looking_for_species: lookingSpecies,
             looking_for_size: lookingSizes,
             offers,
             housing_notes: housingNotes.trim(),
-          })
-          .eq('profile_id', userId);
+          },
+          { onConflict: 'profile_id' }
+        );
 
         if (seekerError) {
           setProfileError('Não foi possível salvar suas preferências de adoção e ajuda.');
@@ -439,11 +444,21 @@ export function PanelDashboard() {
         }
       }
 
-      setProfileSuccess('Perfil atualizado com sucesso!');
+      const nextPath = accountType === 'shelter' ? `/abrigos/${userId}` : `/pessoas/${userId}`;
+      setProfileSuccess(
+        accountType === 'shelter'
+          ? 'Perfil do abrigo salvo com sucesso! Abrindo a página do abrigo...'
+          : 'Perfil salvo com sucesso! Abrindo seu perfil...'
+      );
+      redirected = true;
+      router.push(nextPath);
+      router.refresh();
     } catch {
       setProfileError('Erro de conexão ao salvar o perfil. Tente novamente.');
     } finally {
-      setSavingProfile(false);
+      if (!redirected) {
+        setSavingProfile(false);
+      }
     }
   }
 
@@ -836,7 +851,7 @@ export function PanelDashboard() {
               </div>
             )}
 
-            <form onSubmit={handleSaveProfile} className="mt-5 space-y-4">
+            <form onSubmit={handleSaveProfile} noValidate className="mt-5 space-y-4">
               <div className="space-y-1.5">
                 <label htmlFor="panel-name" className="block text-sm font-semibold text-[#1F1A38]">
                   {accountType === 'shelter' ? 'Nome do abrigo ou ONG' : 'Nome completo'}
@@ -1136,6 +1151,26 @@ export function PanelDashboard() {
                 </div>
               </div>
 
+              {profileError && (
+                <div
+                  role="alert"
+                  className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm text-[#DC2626]"
+                >
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{profileError}</span>
+                </div>
+              )}
+
+              {profileSuccess && (
+                <div
+                  role="status"
+                  className="flex items-start gap-2 rounded-xl border border-[#15B8A6]/40 bg-[#E6FAF7] p-3.5 text-sm text-[#0B7468]"
+                >
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{profileSuccess}</span>
+                </div>
+              )}
+
               <Button
                 type="submit"
                 variant="secondary"
@@ -1146,7 +1181,7 @@ export function PanelDashboard() {
                 {savingProfile ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                    Salvando alterações...
+                    Salvando e carregando...
                   </>
                 ) : accountType === 'shelter' ? (
                   'Salvar perfil do abrigo'
