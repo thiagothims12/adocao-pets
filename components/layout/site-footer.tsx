@@ -34,6 +34,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/diversao" className="hover:text-white">
+                  Espaço Pet e diversão
+                </Link>
+              </li>
+              <li>
                 <Link href="/sobre" className="hover:text-white">
                   Sobre e regras de segurança
                 </Link>
