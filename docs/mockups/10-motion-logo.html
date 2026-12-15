@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10. Mockup Motion de Abertura do Logo — Adoção Pets</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .hero {
+      padding: 36px 0 44px;
+    }
+    .hero-grid {
+      display: grid;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .hero { padding: 56px 0 64px; }
+      .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 40px; }
+    }
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    @media (min-width: 540px) {
+      .hero-actions { flex-direction: row; flex-wrap: wrap; }
+    }
+    .hero-photo-wrap {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      background: var(--bg-alt);
+      aspect-ratio: 4 / 3;
+    }
+    .hero-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-float-card {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Estilo do novo BrandLogo no mockup */
+    .brand-new {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      transition: opacity 150ms ease;
+    }
+    .brand-new svg {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+    .brand-new .pets-accent {
+      color: var(--primary);
+    }
+    .brand-new.is-hidden {
+      opacity: 0;
+    }
+
+    /* Overlay do Motion de Abertura */
+    .motion-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: radial-gradient(circle at 50% 45%, #fff4e8 0%, #fffdf7 68%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 620ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .motion-veil.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .floating-logo-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .floating-logo-stage.is-visible {
+      opacity: 1;
+    }
+
+    /* Logo central grande em escala nativa para nitidez máxima */
+    .floating-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 22px;
+      white-space: nowrap;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 2.75rem;
+      line-height: 1;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+    .floating-brand svg {
+      width: 80px;
+      height: 80px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 14px 28px rgba(255, 107, 74, 0.22));
+    }
+    .floating-brand .pets-accent {
+      color: var(--primary);
+    }
+
+    @media (max-width: 540px) {
+      .floating-brand {
+        gap: 14px;
+        font-size: 1.95rem;
+      }
+      .floating-brand svg {
+        width: 58px;
+        height: 58px;
+      }
+    }
+
+    /* Rotação de 360° da casinha + patinha juntas em torno do centro da casinha (32, 33) */
+    .house-paw-group {
+      transform-box: view-box;
+      transform-origin: 32px 33px;
+    }
+    .house-paw-group.is-spinning {
+      animation: housePawTurn 820ms cubic-bezier(0.36, 1.16, 0.6, 1) forwards;
+    }
+    @keyframes housePawTurn {
+      0% {
+        transform: rotate(0deg) scale(1);
+      }
+      45% {
+        transform: rotate(185deg) scale(1.06);
+      }
+      100% {
+        transform: rotate(360deg) scale(1);
+      }
+    }
+
+    /* Painel discreto de controle do mockup */
+    .mockup-controls {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 80;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 253, 247, 0.96);
+      padding: 8px 12px 8px 16px;
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(8px);
+    }
+    .mockup-phase-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .motion-veil,
+      .floating-logo-stage {
+        display: none !important;
+      }
+      .brand-new.is-hidden {
+        opacity: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Véu e Logo Flutuante do Motion de Abertura -->
+  <div id="motion-veil" class="motion-veil" aria-hidden="true"></div>
+
+  <div id="floating-stage" class="floating-logo-stage" aria-hidden="true">
+    <div id="floating-brand" class="floating-brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+        <defs>
+          <linearGradient id="motion-badge-grad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FF7F5C" />
+            <stop offset="55%" stop-color="#FF6B4A" />
+            <stop offset="100%" stop-color="#E64B2B" />
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#motion-badge-grad)" />
+        <path
+          d="M50 11 L51.4 14.1 L54.5 15.5 L51.4 16.9 L50 20 L48.6 16.9 L45.5 15.5 L48.6 14.1 Z"
+          fill="#FFD23F"
+        />
+        <!-- Casinha + patinha juntas girando 360° -->
+        <g id="house-paw-group" class="house-paw-group">
+          <path
+            d="M12.5 29.5 L30.2 14.2 C31.2 13.3 32.8 13.3 33.8 14.2 L51.5 29.5 C52.7 30.5 52 32.5 50.4 32.5 L46 32.5 L46 47.5 C46 50.3 43.8 52.5 41 52.5 L23 52.5 C20.2 52.5 18 50.3 18 47.5 L18 32.5 L13.6 32.5 C12 32.5 11.3 30.5 12.5 29.5 Z"
+            fill="#FFFDF7"
+          />
+          <circle cx="25.2" cy="30.6" r="2.4" fill="#15B8A6" />
+          <circle cx="32" cy="27.8" r="2.7" fill="#15B8A6" />
+          <circle cx="38.8" cy="30.6" r="2.4" fill="#15B8A6" />
+          <path
+            d="M32 47.8 C26.4 44.1 23.6 40.8 23.6 37.6 C23.6 35.3 25.4 33.6 27.7 33.6 C29.5 33.6 31 34.6 32 36.2 C33 34.6 34.5 33.6 36.3 33.6 C38.6 33.6 40.4 35.3 40.4 37.6 C40.4 40.8 37.6 44.1 32 47.8 Z"
+            fill="#FF6B4A"
+          />
+        </g>
+      </svg>
+      <span>Adoção <span class="pets-accent">Pets</span></span>
+    </div>
+  </div>
+
+  <!-- Cabeçalho Real do Site -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a id="header-brand" href="./01-inicio.html" class="brand-new">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="header-badge-grad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF7F5C" />
+              <stop offset="55%" stop-color="#FF6B4A" />
+              <stop offset="100%" stop-color="#E64B2B" />
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#header-badge-grad)" />
+          <path
+            d="M50 11 L51.4 14.1 L54.5 15.5 L51.4 16.9 L50 20 L48.6 16.9 L45.5 15.5 L48.6 14.1 Z"
+            fill="#FFD23F"
+          />
+          <path
+            d="M12.5 29.5 L30.2 14.2 C31.2 13.3 32.8 13.3 33.8 14.2 L51.5 29.5 C52.7 30.5 52 32.5 50.4 32.5 L46 32.5 L46 47.5 C46 50.3 43.8 52.5 41 52.5 L23 52.5 C20.2 52.5 18 50.3 18 47.5 L18 32.5 L13.6 32.5 C12 32.5 11.3 30.5 12.5 29.5 Z"
+            fill="#FFFDF7"
+          />
+          <circle cx="25.2" cy="30.6" r="2.4" fill="#15B8A6" />
+          <circle cx="32" cy="27.8" r="2.7" fill="#15B8A6" />
+          <circle cx="38.8" cy="30.6" r="2.4" fill="#15B8A6" />
+          <path
+            d="M32 47.8 C26.4 44.1 23.6 40.8 23.6 37.6 C23.6 35.3 25.4 33.6 27.7 33.6 C29.5 33.6 31 34.6 32 36.2 C33 34.6 34.5 33.6 36.3 33.6 C38.6 33.6 40.4 35.3 40.4 37.6 C40.4 40.8 37.6 44.1 32 47.8 Z"
+            fill="#FF6B4A"
+          />
+        </svg>
+        <span>Adoção <span class="pets-accent">Pets</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="./02-animais.html">Animais</a>
+        <a href="./06-abrigos.html">Abrigos</a>
+        <a href="./09-conexoes.html">Conexões</a>
+        <a href="./01-inicio.html">Sobre</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="./05-entrar.html" class="btn btn-primary btn-sm">Entrar</a>
+      </div>
+
+      <button type="button" class="mobile-menu-btn" aria-label="Abrir menu">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge badge-teal" style="margin-bottom: 14px;">
+            Mockup de Motion — Abertura do Logo (#28)
+          </span>
+          <h1>Conectamos abrigos que precisam de apoio a pessoas prontas para adotar ou ajudar</h1>
+          <p style="margin-top: 16px; font-size: 1.0625rem;">
+            Veja em um só lugar os animais disponíveis, o que cada abrigo precisa hoje e como você pode ajudar com adoção, lar temporário, voluntariado ou doações.
+          </p>
+          <div class="hero-actions">
+            <a href="./02-animais.html" class="btn btn-primary btn-lg">Quero adotar ou ajudar</a>
+            <a href="./05-entrar.html" class="btn btn-secondary btn-lg">Sou um abrigo</a>
+          </div>
+        </div>
+
+        <div class="hero-photo-wrap">
+          <img src="./assets/pet-dog-1.jpg" alt="Cachorro caramelo usando lenço teal sorrindo no gramado" />
+          <div class="hero-float-card">
+            <div>
+              <div style="font-weight: 700; color: var(--ink); font-size: 0.9375rem;">Thor espera por um lar em Campinas</div>
+              <div style="font-size: 0.8125rem; color: var(--muted);">Abrigo Patas do Bem — precisa de adotantes e ração</div>
+            </div>
+            <span class="badge badge-primary">Cão • Médio</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mockup-controls" role="region" aria-label="Controles do mockup de animação">
+    <span id="phase-label" class="mockup-phase-label">Pronto</span>
+    <button id="replay-btn" type="button" class="btn btn-primary btn-sm">
+      Repetir animação
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      const veil = document.getElementById('motion-veil');
+      const stage = document.getElementById('floating-stage');
+      const floatingBrand = document.getElementById('floating-brand');
+      const headerBrand = document.getElementById('header-brand');
+      const housePaw = document.getElementById('house-paw-group');
+      const phaseLabel = document.getElementById('phase-label');
+      const replayBtn = document.getElementById('replay-btn');
+
+      const timers = [];
+
+      function clearTimers() {
+        while (timers.length) {
+          clearTimeout(timers.pop());
+        }
+      }
+
+      function playIntroMotion() {
+        clearTimers();
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          headerBrand.classList.remove('is-hidden');
+          phaseLabel.textContent = 'Movimento reduzido ativo';
+          return;
+        }
+
+        // Reset inicial antes da entrada no centro
+        headerBrand.classList.add('is-hidden');
+        veil.classList.add('is-active');
+        stage.classList.add('is-visible');
+
+        housePaw.classList.remove('is-spinning');
+        floatingBrand.style.transition = 'none';
+        floatingBrand.style.opacity = '0';
+        floatingBrand.style.transform = 'translate(0px, 0px) scale(0.84)';
+        void floatingBrand.offsetWidth;
+
+        // Fase 1: Aparece grande no centro da tela
+        phaseLabel.textContent = '1. Logo grande no centro';
+        floatingBrand.style.transition =
+          'transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease';
+        floatingBrand.style.opacity = '1';
+        floatingBrand.style.transform = 'translate(0px, 0px) scale(1)';
+
+        // Fase 2: Casinha com patinha dentro dá 1 volta completa (360°)
+        timers.push(
+          setTimeout(() => {
+            phaseLabel.textContent = '2. Giro 360° da casinha + patinha';
+            housePaw.classList.add('is-spinning');
+          }, 420)
+        );
+
+        // Fase 3: Recolhe suavemente até a posição exata no canto superior esquerdo
+        timers.push(
+          setTimeout(() => {
+            phaseLabel.textContent = '3. Recolhendo no canto superior';
+            const targetRect = headerBrand.getBoundingClientRect();
+            const currentRect = floatingBrand.getBoundingClientRect();
+
+            const targetCenterX = targetRect.left + targetRect.width / 2;
+            const targetCenterY = targetRect.top + targetRect.height / 2;
+            const currentCenterX = currentRect.left + currentRect.width / 2;
+            const currentCenterY = currentRect.top + currentRect.height / 2;
+
+            const dx = targetCenterX - currentCenterX;
+            const dy = targetCenterY - currentCenterY;
+            const endScale = targetRect.width / currentRect.width;
+
+            floatingBrand.style.transition =
+              'transform 820ms cubic-bezier(0.22, 1, 0.36, 1)';
+            floatingBrand.style.transform = `translate(${dx}px, ${dy}px) scale(${endScale})`;
+            veil.classList.remove('is-active');
+          }, 1260)
+        );
+
+        // Fase 4: Encaixe final no cabeçalho real
+        timers.push(
+          setTimeout(() => {
+            headerBrand.classList.remove('is-hidden');
+            floatingBrand.style.transition = 'opacity 140ms ease';
+            floatingBrand.style.opacity = '0';
+          }, 2060)
+        );
+
+        timers.push(
+          setTimeout(() => {
+            stage.classList.remove('is-visible');
+            housePaw.classList.remove('is-spinning');
+            phaseLabel.textContent = 'Encaixado no topo!';
+          }, 2220)
+        );
+      }
+
+      replayBtn.addEventListener('click', playIntroMotion);
+      window.addEventListener('load', playIntroMotion);
+    })();
+  </script>
+</body>
+</html>
