@@ -18,6 +18,7 @@ import { SuggestionsSection } from '@/components/connections/suggestions-section
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { getSupabaseBrowserClient } from '@/lib/supabase/browser';
 import type { ConnectionItem, ConnectionTargetPreview } from '@/lib/supabase/connections';
 
 interface ConnectionsBoardProps {
@@ -43,6 +44,22 @@ function getBrowserTokenHeaders(): Record<string, string> {
     return {};
   }
   return {};
+}
+
+async function getFreshBrowserTokenHeaders(): Promise<Record<string, string>> {
+  const supabase = getSupabaseBrowserClient();
+  if (supabase) {
+    try {
+      const { data } = await supabase.auth.getSession();
+      const token = data.session?.access_token;
+      if (token) {
+        return { Authorization: `Bearer ${token}` };
+      }
+    } catch {
+      // Fallback abaixo para leitura direta do localStorage
+    }
+  }
+  return getBrowserTokenHeaders();
 }
 
 function formatDatePtBr(isoDate: string): string {
@@ -203,8 +220,9 @@ export function ConnectionsBoard({ target }: ConnectionsBoardProps) {
   const [decisionSuccess, setDecisionSuccess] = useState<string | null>(null);
 
   const fetchConnectionsPayload = useCallback(async () => {
+    const authHeaders = await getFreshBrowserTokenHeaders();
     const response = await fetch('/api/connections', {
-      headers: { ...getBrowserTokenHeaders() },
+      headers: authHeaders,
       cache: 'no-store',
     });
 
@@ -282,11 +300,12 @@ export function ConnectionsBoard({ target }: ConnectionsBoardProps) {
     setDecidingMap((prev) => ({ ...prev, [connectionId]: decision }));
 
     try {
+      const authHeaders = await getFreshBrowserTokenHeaders();
       const response = await fetch('/api/connections', {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-          ...getBrowserTokenHeaders(),
+          ...authHeaders,
         },
         body: JSON.stringify({ connectionId, decision }),
       });

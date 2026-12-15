@@ -122,6 +122,24 @@ const SHELTER_NEEDS_LABELS: Record<string, string> = {
   doacoes: 'doações',
 };
 
+const HEALTH_TAG_LABELS: Record<string, string> = {
+  vacinado: 'Vacinado',
+  castrado: 'Castrado',
+  vermifugado: 'Vermifugado',
+  fiv_felv_negativo: 'FIV/FeLV negativo',
+  docil: 'Dócil',
+  apartamento: 'Adapta-se a apartamento',
+};
+
+function formatHealthTag(rawTag: string): string {
+  const cleaned = rawTag.trim();
+  const normalized = cleaned.toLowerCase();
+  if (HEALTH_TAG_LABELS[normalized]) {
+    return HEALTH_TAG_LABELS[normalized];
+  }
+  return cleaned.replaceAll('_', ' ');
+}
+
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function unwrapSingle<T>(value: T | T[] | null | undefined): T | null {
@@ -184,7 +202,9 @@ function mapAnimalRow(row: RawAnimalRow): AnimalDetailItem {
       photos[0]?.altText ??
       `${row.name}, ${speciesLabel.toLowerCase()} disponível para adoção`,
     description: row.description?.trim() || 'O abrigo ainda não adicionou uma história detalhada.',
-    healthTags: (row.health_tags ?? []).filter((tag) => tag.trim().length > 0),
+    healthTags: (row.health_tags ?? [])
+      .filter((tag) => tag.trim().length > 0)
+      .map(formatHealthTag),
     status: normalizedStatus,
     statusLabel: STATUS_LABELS[normalizedStatus] ?? STATUS_LABELS.disponivel,
     photos,
