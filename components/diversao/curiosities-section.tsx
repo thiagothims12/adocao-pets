@@ -127,14 +127,12 @@ export function CuriositiesSection({ onInteract }: CuriositiesSectionProps) {
   function handleSelectCategory(next: CuriosityCategory) {
     setCategory(next);
     setHighlightedId(null);
-    onInteract();
   }
 
   function handleRandomCuriosity() {
     const pool = visibleItems.length > 0 ? visibleItems : CURIOSITIES;
     const randomItem = pool[Math.floor(Math.random() * pool.length)];
     setHighlightedId(randomItem.id);
-    onInteract();
   }
 
   return (
