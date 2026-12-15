@@ -115,11 +115,11 @@
     .floating-brand {
       display: inline-flex;
       align-items: center;
-      gap: 22px;
+      gap: 24px;
       white-space: nowrap;
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: 2.75rem;
+      font-size: 4.125rem;
       line-height: 1;
       letter-spacing: -0.015em;
       color: var(--ink);
@@ -128,8 +128,8 @@
     }
     .floating-icon-box {
       position: relative;
-      width: 84px;
-      height: 84px;
+      width: 92px;
+      height: 92px;
       flex-shrink: 0;
       perspective: 280px;
       transform-style: preserve-3d;
@@ -148,11 +148,11 @@
     @media (max-width: 540px) {
       .floating-brand {
         gap: 14px;
-        font-size: 1.95rem;
+        font-size: clamp(2.25rem, 10.5vw, 2.85rem);
       }
       .floating-icon-box {
-        width: 60px;
-        height: 60px;
+        width: 62px;
+        height: 62px;
       }
     }
 
