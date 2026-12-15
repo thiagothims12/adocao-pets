@@ -138,9 +138,18 @@ Legenda: `Sim` | `Parcial` | `Não`. As colunas com mais `Não` e `Parcial` indi
 
 Pergunta central: *"O que foi mais difícil no processo de adoção ou na rotina do abrigo?"*
 
-- **Pessoa 1 (quem adotou):** *(preencher após conversa)*
-- **Pessoa 2 (quem trabalha ou ajuda em abrigo):** *(preencher após conversa)*
-- **Pessoa 3 (opcional):** *(preencher após conversa)*
+- **Pessoa 1 (adotante / interessado em adotar — Richard Casablanca, entrevista em 15/12/2026, conduzida por Elisama):**
+  - **Relato:** *"Acho que o mais difícil é encontrar os animais disponíveis para adoção e conseguir contato com os abrigos. Muitas vezes, a gente precisa procurar em vários lugares e nem sempre tem retorno. Fora que alguns processos de adoção são bem burocráticos e demorados. Entendo que todo esse cuidado é necessário para garantir que o animal tenha um bom lar, mas acho que poderia ser um pouco mais simples. Ter uma rede social que reunisse tudo isso em um só lugar ajudaria bastante!"*
+  - **Aprendizados validados para o MVP:**
+    1. **Dispersão de informações:** interessados precisam procurar em vários lugares diferentes para achar pets disponíveis.
+    2. **Falta de retorno e burocracia excessiva:** abrigos demoram a responder ou exigem processos longos sem acompanhamento claro do status.
+    3. **Validação da proposta:** centralizar abrigos, animais disponíveis e um fluxo simples de interesse com resposta transparente (mantendo segurança para o bem-estar do animal) atende diretamente à dor real de quem quer adotar.
+- **Pessoa 2 (adotante / interessada em adotar — Nathany Cristina, entrevista em 15/12/2026, conduzida por Elisama):**
+  - **Relato:** *"O mais difícil foi encontrar informações claras sobre os animais disponíveis e conseguir contato com os responsáveis pela adoção. Acho que falta facilitar essa comunicação entre abrigos e pessoas interessadas em adotar."*
+  - **Aprendizados validados para o MVP:**
+    1. **Falta de clareza na ficha do animal:** reforça a importância de fichas completas e objetivas (foto, espécie, porte, idade, saúde e abrigo responsável em `/animais/[id]`).
+    2. **Comunicação travada entre abrigos e adotantes:** valida diretamente a nossa proposta de centralizar perfis dos dois lados e organizar a conexão em `/conexoes` com aceite claro pelo abrigo.
+- **Pessoa 3 (opcional — abrigo/protetor):** *(espaço aberto caso queiram incluir mais um depoimento)*
 
 ---
 
