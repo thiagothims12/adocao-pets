@@ -32,6 +32,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-4 px-4 md:px-6">
         <Link
           href="/"
+          data-brand-logo="header"
           className="inline-flex items-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A] focus-visible:ring-offset-2 rounded-xl"
         >
           <BrandLogo />

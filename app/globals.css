@@ -147,4 +147,114 @@ h1, h2, h3, h4 {
   .pet-anim-gentle {
     animation: none;
   }
+
+  .logo-intro-veil,
+  .logo-intro-stage {
+    display: none !important;
+  }
+}
+
+/* Motion de abertura do logo na página inicial (#28) */
+.logo-intro-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: radial-gradient(circle at 50% 45%, #fff4e8 0%, #fffdf7 68%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 620ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.logo-intro-veil.is-active {
+  opacity: 1;
+}
+
+.logo-intro-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.logo-intro-stage.is-visible {
+  opacity: 1;
+}
+
+.logo-intro-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 4.125rem;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.logo-intro-icon-box {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  flex-shrink: 0;
+  perspective: 280px;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 14px 28px rgba(255, 107, 74, 0.22));
+}
+
+.logo-intro-icon-box svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 540px) {
+  .logo-intro-brand {
+    gap: 14px;
+    font-size: clamp(2.25rem, 10.5vw, 2.85rem);
+  }
+
+  .logo-intro-icon-box {
+    width: 62px;
+    height: 62px;
+  }
+}
+
+.logo-intro-house-paw-3d {
+  transform-origin: 50% 51.5%;
+  will-change: transform, filter;
+}
+
+.logo-intro-house-paw-3d.is-spinning {
+  animation: logoHousePawTurn3D 1450ms cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+}
+
+@keyframes logoHousePawTurn3D {
+  0% {
+    transform: perspective(260px) rotateY(0deg) scale(1);
+  }
+  25% {
+    transform: perspective(260px) rotateY(90deg) scale(1.06);
+    filter: drop-shadow(2px 4px 6px rgba(31, 26, 56, 0.22));
+  }
+  50% {
+    transform: perspective(260px) rotateY(180deg) scale(1.09);
+    filter: drop-shadow(0 6px 12px rgba(31, 26, 56, 0.18));
+  }
+  75% {
+    transform: perspective(260px) rotateY(270deg) scale(1.06);
+    filter: drop-shadow(-2px 4px 6px rgba(31, 26, 56, 0.22));
+  }
+  100% {
+    transform: perspective(260px) rotateY(360deg) scale(1);
+    filter: none;
+  }
 }
