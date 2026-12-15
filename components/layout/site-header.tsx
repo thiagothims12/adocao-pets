@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Menu } from 'lucide-react';
+import { Menu } from 'lucide-react';
+import { BrandLogo } from '@/components/layout/brand-logo';
 import { Button } from '@/components/ui/button';
 import {
   Sheet,
@@ -31,12 +32,9 @@ export function SiteHeader() {
       <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-4 px-4 md:px-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-2.5 whitespace-nowrap font-display text-xl font-bold text-[#1F1A38]"
+          className="inline-flex items-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A] focus-visible:ring-offset-2 rounded-xl"
         >
-          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FF6B4A] text-white">
-            <Home className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <span>Adoção Pets</span>
+          <BrandLogo />
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex" aria-label="Navegação principal">
@@ -79,7 +77,9 @@ export function SiteHeader() {
           </SheetTrigger>
           <SheetContent>
             <SheetHeader>
-              <SheetTitle>Adoção Pets</SheetTitle>
+              <SheetTitle>
+                <BrandLogo markClassName="h-8 w-8" textClassName="text-lg" />
+              </SheetTitle>
             </SheetHeader>
             <nav className="mt-4 flex flex-col gap-2" aria-label="Menu mobile">
               {NAV_ITEMS.map((item) => {

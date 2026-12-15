@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ShieldAlert } from 'lucide-react';
+import { BrandLogo } from '@/components/layout/brand-logo';
 
 /** Rodapé institucional com alerta contra golpes e política mínima de privacidade. */
 export function SiteFooter() {
@@ -8,7 +9,9 @@ export function SiteFooter() {
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <div className="grid gap-8 md:grid-cols-3">
           <div>
-            <p className="font-display text-lg font-semibold text-white">Adoção Pets</p>
+            <Link href="/" className="inline-flex items-center">
+              <BrandLogo tone="dark" markClassName="h-8 w-8" textClassName="text-lg" />
+            </Link>
             <p className="mt-2 max-w-sm text-sm text-[#CFC9E2]">
               Rede social gratuita que conecta o que os abrigos precisam ao que pessoas
               dispostas a adotar ou ajudar oferecem.
