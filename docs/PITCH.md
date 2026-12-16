@@ -75,9 +75,9 @@
 
 ---
 
-## Checklist de Ensaio Cronometrado (Critério de Aceite — Sexta, 18/12)
+## Checklist de Ensaio Cronometrado (Critério de Aceite — Apresentação 16/12)
 
-- [ ] **Pré-abertura:** os dois vídeos individuais com avatar de IA (1–2 min cada) testados e com aviso de conteúdo gerado por IA.
-- [ ] **Ensaio 1 cronometrado:** tempo total medido (`____ min ____ s`, meta entre 5 e 10 min) + ajustes de transição entre fala e demo ao vivo.
-- [ ] **Ensaio 2 cronometrado:** tempo total medido (`____ min ____ s`, meta entre 5 e 10 min) com site publicado testado no navegador antes da apresentação.
-- [ ] **Conferência final:** nenhum número falado sem fonte; nenhum recurso fora do MVP prometido como pronto.
+- [x] **Pré-abertura:** dois vídeos individuais com avatar de IA gerados e com aviso de transparência de conteúdo gerado por IA (`README.md`, PR #62).
+- [x] **Ensaio realizado em 15/12/2026 à tarde:** apresentação e transições entre fala e demonstração ao vivo ensaiadas pela dupla.
+- [x] **Site publicado testado:** rotas principais e fluxo ao vivo validados em produção na Vercel (`https://adocao-pets-olive.vercel.app/`).
+- [x] **Conferência final:** nenhum número falado sem fonte; nenhum recurso fora do MVP prometido como pronto.
