@@ -1,26 +1,22 @@
 # Project Memory — Projeto SocialPet
 
-**Última atualização:** 2026-12-14 (fim do dia — Lado A e Lado B completos!)
-**Prazo final combinado:** Quarta-feira, **16/12/2026**
-**Status atual:** Todo o código do MVP (Lado A + Lado B) está implementado e validado com `eslint`, TypeScript e `next build`, com deploy ativo na Vercel Hobby (`https://adocao-pets-olive.vercel.app/`) e banco Supabase populado (`#14` e `#15`).
+**Última atualização:** 2026-12-15 (fim de sessão — MVP integrado em produção, entrevistas registradas e vídeo do Thiago gerado no Google Flow)
+**Prazo final combinado:** Sexta-feira, **18/12/2026** (com meta interna de ensaio antes da banca)
+**Status atual:** Todo o MVP (Lado A + Lado B + extras de marca e interatividade) está mesclado na `main` até o **PR #60**, publicado na Vercel Hobby (`https://adocao-pets-olive.vercel.app/`), conectado ao Supabase populado (`#14` e `#15`) e validado no Playwright + GitHub Actions.
 
 ## Onde paramos
-- **Mesclados na `main`:**
-  - Base documental, skills, mockups (`#1`, `#2`, `#30`), esqueleto Next.js (`#31`), deploy Vercel (`#33`), plano de negócio (`#39` / `#26`) e pitch interativo (`/pitch` `#40` / `#27`).
-  - Banco Supabase com 7 tabelas, RLS e Storage 2 MB (`#32` / `#14`) + seed de 5 abrigos e 20 animais (`#37` / `#15`) executados no projeto de teste.
-  - Todas as telas públicas do Lado A: `/` e `/sobre` (`#34` / `#24`), `/animais` e `/animais/[id]` (`#35` / `#20`), `/pessoas/[id]` (`#36` / `#18`) e envio 18+ em `/conexoes` (`#38` / `#21`).
-  - Setup Playwright + GitHub Actions CI (`#41` / `#25` base).
-  - Telas do Lado B já mescladas: `/entrar` (`#42` / `#16`) e `/abrigos` + `/abrigos/[id]` (`#44` / `#17`).
-- **Branches da Elisama enviadas aguardando revisão/merge do Thiago:**
-  - `feat/19-meu-painel-e-upload-fotos` (**Issue `#19`**): `/painel` com edição de perfil de abrigo e pessoa, contato protegido e upload de fotos ≤ 2 MB com `alt_text`.
-  - `feat/22-23-aceite-recusa-e-sugestoes` (**Issues `#22` e `#23`**): `PATCH /api/connections` com RLS, botões Aceitar/Recusar liberando contato e esqueleto de "Sugestões para você".
-  - `test/25-fluxos-lado-b` (**Ref `#25`**): testes E2E Playwright dos Fluxos 2 e 4 (`desktop` 1280px e `mobile` 390px).
-  - `docs/session-end-elisama-2026-12-14`: roteiro de vídeo da Elisama (`docs/ROTEIRO-VIDEO-ELISAMA.md`, `#29`) e atualização de memória/status.
+- **Mesclados na `main` (até PR #60):**
+  - **Base, dados e entrega:** documentação, mockups (`#1`, `#2`, `#30`), schema + RLS + Storage 2 MB (`#32` / `#14`), seed de 5 abrigos e 20 animais (`#37` / `#15`), plano de negócio (`#39` / `#26`), pitch `/pitch` (`#40` / `#27`) e 2 entrevistas reais com adotantes em `docs/PESQUISA.md` (`#59` / `#3`).
+  - **Lado A + Lado B completos:** `/` e `/sobre` (`#34` / `#24`), `/animais` e `/animais/[id]` (`#35` / `#20`), `/pessoas/[id]` (`#36` / `#18`), `/conexoes` envio 18+ (`#38` / `#21`), `/entrar` (`#42` / `#16`), `/abrigos` e `/abrigos/[id]` (`#44` / `#17`), `/painel` (`#45` / `#19`), aceite/recusa com RLS + sugestões em `/conexoes` (`#48` / `#22`, `#23`) e testes E2E Playwright dos 4 fluxos (`#41`, `#46`, `#49`).
+  - **Correções de autenticação, E2E em produção e marca (`#28`, `#27`, `#29`):**
+    - Redirecionamento de confirmação de e-mail para URL atual (`#50`), fluxo completo "Esqueci minha senha" (`#51`) e 5 correções pós-teste E2E em produção (`#52`: formatação de tags de saúde, links de sugestões por espécie, `whitespace-nowrap` em `/entrar`, refresh de token em `/conexoes` e mensagem amigável quando abrigo tenta aplicar).
+    - Novo logo vetorial + favicon SVG (`#55`), mockup e motion 3D de abertura do logo na página inicial (`#56`, `#57`), Espaço Pet `/diversao` + animações globais de clique (`#53`, `#54`) e pop-up `AdoptMePopup` ("Me adote!") na Home (`#60`).
+    - Atualização do `/pitch`, `docs/PITCH.md` e roteiros (`docs/ROTEIRO-VIDEO-THIAGO.md` e `docs/ROTEIRO-VIDEO-ELISAMA.md`) para 8 blocos no Google Flow (`#58`).
+- **Vídeo individual do Thiago (`#29`):**
+  - Cena `Untitled Scene 12-15 15:30:58` concluída no Google Flow com **8 blocos contínuos (`01:20:00` / 80s)** mantendo visual uniforme (blazer preto sobre camiseta preta no escritório), salva com `570 créditos` restantes e baixada localmente em `videos/Thiago-Apresentacao-SocialPet-Flow-80s.mp4` (arquivo local, fora do Git).
 
-## Próximos passos (Terça 15/12 e Quarta 16/12)
-1. **Troca de chaves públicas do Supabase (prioridade #1):** enviar `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY` no privado para o Thiago configurar na Vercel e nas variáveis do GitHub Actions.
-2. **Revisão final dos PRs abertos do Lado B (`#19`, `#22/#23`, `#25` e `docs/session-end-elisama-2026-12-14`)** pelo Thiago.
-3. **Teste completo no celular na prévia da Vercel (`#28`):** validar cadastro de abrigo, publicação de animal com foto ≤ 2 MB, envio de interesse 18+ e aceite liberando contato.
-4. **Entrevistas rápidas (`#3`):** registrar 2–3 aprendizados reais em `docs/PESQUISA.md`.
-5. **Vídeos de avatar de IA (`#29`):** gravar e gerar os vídeos individuais (usando `docs/ROTEIRO-VIDEO-ELISAMA.md` e `docs/ROTEIRO-VIDEO-THIAGO.md`) e colocar os links no `README.md`.
-6. **Ensaios do pitch (`#27`):** revisar `docs/PLANO-DE-NEGOCIO.md` e fazer 2 ensaios cronometrados em dupla antes da entrega de quarta (16/12).
+## Próximos passos (Issues abertas: `#25`, `#27`, `#28`, `#29`)
+1. **Vídeos finais e links no `README.md` (`#29` e `#28`):** gerar o vídeo individual da Elisama usando `docs/ROTEIRO-VIDEO-ELISAMA.md`, hospedar ambos (ex.: Google Drive ou YouTube não listado) e incluir os links no `README.md`.
+2. **Conferência final no celular em produção (`#28`):** validar visualmente a Home com o pop-up `AdoptMePopup` (`#60`) em dispositivo móvel e desktop após a última publicação na Vercel.
+3. **Ensaio do pitch em dupla (`#27`):** fazer ensaio cronometrado de 5–10 min usando `/pitch`, `docs/PLANO-DE-NEGOCIO.md` e demonstração ao vivo no site publicado.
+4. **Fechamento do Kanban (`#25`, `#27`, `#28`, `#29`):** revisar o PR de fechamento desta sessão e encerrar as issues restantes assim que os itens acima forem validados.
