@@ -36,6 +36,8 @@ Mini rede social que conecta **abrigos** (o que têm e o que precisam) a **pesso
    npm run dev
    ```
 
-## Vídeos de Apresentação com Avatar de IA (HeyGen)
-- **Thiago:** *(adicionar link quando gerado)*
-- **Elisama:** *(adicionar link quando gerado)*
+## Vídeos de Apresentação com Avatar de IA (Google Flow / HeyGen)
+> *Aviso de transparência: os vídeos individuais de apresentação abaixo foram gerados com auxílio de inteligência artificial.*
+
+- **Thiago:** [Assistir no Google Drive (Google Flow, 1m20s)](https://drive.google.com/file/d/1TSYs0xPFkKPS5hEXA5d-qcX0Brw91K8P/view?usp=sharing)
+- **Elisama:** [Assistir no HeyGen](https://app.heygen.com/videos/conhe-a-o-ado-o-pets-por-elisama-alves-fd239126ab1140d8a2573ecb65c95164)
